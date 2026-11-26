@@ -78,7 +78,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <div class="scr" id="end"><div class="logo" id="eT" style="font-size:6cqw"></div><div class="gold" id="eS"></div><div style="display:flex;gap:2cqw"><button class="mb sm on2" id="eR">REVANCHA</button><button class="mb sm" id="eM">MENÚ</button></div></div>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'"></script>
 <script>
 const $=s=>document.querySelector(s),cv=$('#cv'),x=cv.getContext('2d'),W=900,H=480,FL=430,NX=450,NT=295,CE=48,R=14,GB=.34;
 x.imageSmoothingEnabled=false;
@@ -296,63 +296,151 @@ function tch(){
 }
 /* ---------- online (amistades, invitaciones, partidas) ---------- */
 let ME=null,NET=null,MM=null,WAIT={},PQ={},FS={},INV=[],tries=0;
-const FD={fr:gs('vc_fr',[]),rq:gs('vc_rq',[]),ou:gs('vc_ou',[])},sv=()=>{for(const k in FD)ss('vc_'+k,FD[k])},NM=/^[A-Za-z0-9_]{3,12}$/,pid=f=>'vc26-'+f;
-function tt(t){const e=$('#tt');e.textContent=t;e.style.display='block';clearTimeout(tt.h);tt.h=setTimeout(()=>e.style.display='none',3500)}
+let netRetryTimer=null,netOpening=false,peerLibRetries=0,pollBusy=false,netRetries=0;
+const FD={fr:gs('vc_fr',[]),rq:gs('vc_rq',[]),ou:gs('vc_ou',[])},sv=()=>{for(const k in FD)ss('vc_'+k,FD[k])},NM=/^[A-Za-z0-9_]{3,12}$/;
+/* PeerJS exige que los IDs empiecen y terminen en caracteres alfanuméricos.
+   El sufijo -p permite nombres válidos que terminan en guion bajo. */
+const pid=f=>'voleycraft26-'+String(f).toLowerCase()+'-p';
+const PEER_OPTIONS={host:'0.peerjs.com',port:443,path:'/',secure:location.protocol==='https:',debug:0};
+function tt(t){const e=$('#tt');e.textContent=t;e.style.display='block';clearTimeout(tt.h);tt.h=setTimeout(()=>e.style.display='none',4200)}
+function peerErrorText(type){return ({
+ 'network':'No se pudo llegar al servidor online. Reintentando…',
+ 'server-error':'El servidor de partidas no respondió. Reintentando…',
+ 'socket-error':'Se interrumpió la señalización online. Reintentando…',
+ 'socket-closed':'Se cerró la conexión online. Reintentando…',
+ 'browser-incompatible':'Este navegador no permite conexiones WebRTC.',
+ 'ssl-unavailable':'El servidor online necesita una conexión segura HTTPS.',
+ 'invalid-id':'El identificador de jugador no es válido.',
+ 'invalid-key':'El servidor online rechazó la clave.',
+ 'peer-unavailable':'Ese jugador ya no está conectado.',
+ 'unavailable-id':'Ese nombre ya está conectado en otro dispositivo.'
+ })[type]||('Error online: '+(type||'conexión desconocida'))}
+function scheduleNetRetry(delay){
+ if(netRetryTimer||!S.name)return;
+ const wait=delay==null?Math.min(30000,2500*Math.pow(2,Math.min(netRetries,4))):delay;
+ netRetries++;
+ netRetryTimer=setTimeout(()=>{netRetryTimer=null;if(!ME)net()},wait);
+}
 function net(){
- if(!S.name||ME)return;
- if(!window.Peer){tt('No se pudo cargar el servicio online. Revisa tu conexión y recarga.');return}
- let p;try{p=new Peer(pid(S.name.toLowerCase()))}catch(e){tt('No se pudo iniciar el modo online');return}ME=p;
- p.on('open',()=>{tries=0;poll()});p.on('connection',bind);
- p.on('disconnected',()=>{tt('Conexión online interrumpida. Reconectando…');try{p.reconnect()}catch(e){}});
- p.on('close',()=>{if(ME===p)ME=null});
+ if(!S.name||netOpening||(ME&&ME.open))return;
+ if(!window.Peer){
+  if(peerLibRetries++<8){scheduleNetRetry(1800);return}
+  tt('No se pudo cargar PeerJS. Revisa tu conexión y recarga la página.');return;
+ }
+ peerLibRetries=0;netOpening=true;
+ const id=pid(S.name.toLowerCase());let p,openTimer=null;
+ try{p=new Peer(id,PEER_OPTIONS)}catch(e){netOpening=false;tt('No se pudo iniciar el modo online.');scheduleNetRetry(3500);return}
+ ME=p;
+ openTimer=setTimeout(()=>{if(ME===p&&!p.open){ME=null;netOpening=false;tt('El servidor online está tardando. Reintentando…');try{p.destroy()}catch(_){}scheduleNetRetry()}},15000);
+ p.on('open',()=>{if(ME!==p)return;if(openTimer)clearTimeout(openTimer);netOpening=false;tries=0;netRetries=0;if(netRetryTimer){clearTimeout(netRetryTimer);netRetryTimer=null}poll()});
+ p.on('connection',bind);
+ p.on('disconnected',()=>{
+  if(ME!==p)return;
+  tt('Conexión online interrumpida. Reconectando…');
+  try{p.reconnect()}catch(e){ME=null;netOpening=false;try{p.destroy()}catch(_){}scheduleNetRetry(2500)}
+ });
+ p.on('close',()=>{if(ME===p){ME=null;netOpening=false;scheduleNetRetry(2500)}});
  p.on('error',e=>{
-  if(e.type=='unavailable-id'){
-   ME=null;try{p.destroy()}catch(_){}
-   if(++tries<4)setTimeout(net,3000);
-   else{S.name='';save();$('#nerr').textContent='Ese nombre ya está conectado en otro dispositivo';show('name')}
-  }else{tt('Error online: '+(e.type||'no se pudo conectar'))}
+  if(ME!==p)return;
+  const type=e&&e.type||'unknown';
+  if(type==='unavailable-id'){
+   ME=null;netOpening=false;try{p.destroy()}catch(_){}
+   if(++tries<3){scheduleNetRetry(2500)}
+   else{S.name='';save();$('#nerr').textContent='Ese nombre ya está conectado. Elige otro nombre.';show('name');tries=0}
+   return;
+  }
+  tt(peerErrorText(type));
+  if(['network','server-error','socket-error','socket-closed','disconnected'].includes(type)){
+   ME=null;netOpening=false;try{p.destroy()}catch(_){}scheduleNetRetry(3500);
+  }
  });
 }
-function ask(id,m,cb,keep){if(!ME||!ME.open){cb&&cb(null);return}let done=0;const c=ME.connect(id,{reliable:true}),f=r=>{if(done)return;done=1;clearTimeout(t);cb&&cb(r);if(!keep||!r)try{c.close()}catch(e){}},t=setTimeout(()=>f(null),3500);
-c.on('open',()=>c.send(m));c.on('data',r=>{if(!done)f(r)});c.on('error',()=>f(null));return c}
-function bind(c){c.on('data',m=>{try{hd(c,m)}catch(e){}});c.on('close',()=>{if(!NET)return;if(c===NET.conn){tt('La partida terminó: tu rival salió');toMenu()}else if(NET.sp)NET.sp=NET.sp.filter(s=>s!==c)})}
+function ask(id,m,cb,keep){
+ if(!ME||!ME.open){cb&&cb(null);return null}
+ let done=0,timer=null,c;
+ const finish=r=>{
+  if(done)return;done=1;if(timer)clearTimeout(timer);
+  try{cb&&cb(r)}catch(e){}
+  if(!keep||!r){try{c&&c.close()}catch(e){}}
+ };
+ try{c=ME.connect(id,{reliable:true,serialization:'json'})}
+ catch(e){finish(null);return null}
+ timer=setTimeout(()=>finish(null),15000);
+ c.on('open',()=>{try{c.send(m)}catch(e){finish(null)}});
+ c.on('data',r=>finish(r));
+ c.on('error',()=>finish(null));
+ c.on('close',()=>{if(!done)finish(null)});
+ return c;
+}
+function bind(c){
+ if(c.__vcBound)return;c.__vcBound=true;
+ c.on('data',m=>{try{hd(c,m)}catch(e){tt('Error al recibir datos online')}});
+ c.on('close',()=>{if(!NET)return;if(c===NET.conn){tt('La partida terminó: tu rival salió');toMenu()}else if(NET.sp)NET.sp=NET.sp.filter(s=>s!==c)});
+ c.on('error',()=>{if(NET&&c===NET.conn)tt('Se perdió la conexión con el rival')});
+}
 function hd(c,m){if(!m)return;const t=m.t,f=NM.test(m.f||'')?m.f.toLowerCase():'';
-if(t=='ping'&&f){if(m.rq&&!FD.fr.includes(f)&&!FD.rq.includes(f)){FD.rq.push(f);sv();frUI()}c.send({t:'st',s:NET&&NET.role!='spec'?'play':'on',h:NET?(NET.role=='host'?ME.id:NET.hid):'',fr:FD.fr.includes(f)?1:0})}
-else if(t=='inv'&&f){if(!INV.includes(f))INV.push(f);invUI();c.send({t:'ok'})}
-else if(t=='join'&&f){if((WAIT[f]||MM)&&!NET){delete WAIT[f];startHost(c,f);c.send({t:'go',f:S.name})}else c.send({t:'no'})}
-else if(t=='spec'&&f){if(NET&&NET.role=='host'){NET.sp.push(c);c.send({t:'sp',n:[G.ln,G.rn]})}else c.send({t:'no'})}
-else if(NET&&c===NET.conn){if(t=='in'&&NET.role=='host'){NET.h=m.h||{};for(const k in m.p||{})NET.pend[k]=1;C.sty=ST[m.s]?m.s:''}else if(t=='sn'&&NET.role!='host')snap(m)}}
-function poll(){if(!ME||!ME.open)return;for(const f of FD.fr.concat(FD.ou))ask(pid(f),{t:'ping',f:S.name,rq:FD.ou.includes(f)?1:0},r=>{const o=FS[f]=r&&r.t=='st'?{s:r.s,h:r.h}:{s:'off'};
-if(r&&r.fr&&FD.ou.includes(f)){FD.ou=FD.ou.filter(n=>n!=f);if(!FD.fr.includes(f))FD.fr.push(f);sv();tt(f.toUpperCase()+' aceptó tu solicitud')}
-if(PQ[f]&&o.s=='on'){delete PQ[f];sendInv(f)}frUI()})}
-setInterval(poll,6000);
-function sendInv(f){WAIT[f]=1;ask(pid(f),{t:'inv',f:S.name},r=>tt(r?'Invitación enviada a '+f.toUpperCase():'No se pudo enviar la invitación'))}
-function join(f){let c;c=ask(pid(f),{t:'join',f:S.name},r=>{if(r&&r.t=='go')startGuest(c,r.f);else{tt('La invitación ya no está disponible');try{c.close()}catch(e){}}},1)}
-function spec(n){const s=FS[n];if(!s||!s.h)return;let c;c=ask(s.h,{t:'spec',f:S.name},r=>{if(r&&r.t=='sp'){bind(c);NET={role:'spec',conn:c};stopMM();G.on=1;G.ln=r.n[0];G.rn=r.n[1];show('');$('#pause').style.display='block';invUI()}else{tt('No se puede espectar esa partida');try{c.close()}catch(e){}}},1)}
+ if(t=='ping'&&f){if(m.rq&&!FD.fr.includes(f)&&!FD.rq.includes(f)){FD.rq.push(f);sv();frUI()}c.send({t:'st',s:NET&&NET.role!='spec'?'play':'on',h:NET?(NET.role=='host'?ME.id:NET.hid):'',fr:FD.fr.includes(f)?1:0})}
+ else if(t=='inv'&&f){if(!INV.includes(f))INV.push(f);invUI();c.send({t:'ok'})}
+ else if(t=='join'&&f){if((WAIT[f]||MM)&&!NET){delete WAIT[f];startHost(c,f);c.send({t:'go',f:S.name})}else c.send({t:'no'})}
+ else if(t=='spec'&&f){if(NET&&NET.role=='host'){NET.sp.push(c);c.send({t:'sp',n:[G.ln,G.rn]})}else c.send({t:'no'})}
+ else if(NET&&c===NET.conn){if(t=='in'&&NET.role=='host'){NET.h=m.h||{};for(const k in m.p||{})NET.pend[k]=1;C.sty=ST[m.s]?m.s:''}else if(t=='sn'&&NET.role!='host')snap(m)}
+}
+function poll(){
+ if(pollBusy||!ME||!ME.open)return;
+ const friends=[...new Set(FD.fr.concat(FD.ou))];if(!friends.length)return;
+ pollBusy=true;let left=friends.length;
+ const completed=()=>{left--;if(left<=0)pollBusy=false};
+ friends.forEach(f=>ask(pid(f),{t:'ping',f:S.name,rq:FD.ou.includes(f)?1:0},r=>{
+  const o=FS[f]=r&&r.t=='st'?{s:r.s,h:r.h}:{s:'off'};
+  if(r&&r.fr&&FD.ou.includes(f)){FD.ou=FD.ou.filter(n=>n!=f);if(!FD.fr.includes(f))FD.fr.push(f);sv();tt(f.toUpperCase()+' aceptó tu solicitud')}
+  if(PQ[f]&&o.s=='on'){delete PQ[f];sendInv(f)}
+  frUI();completed();
+ }));
+}
+setInterval(poll,8000);
+function sendInv(f){
+ WAIT[f]=1;
+ ask(pid(f),{t:'inv',f:S.name},r=>{if(r)tt('Invitación enviada a '+f.toUpperCase());else{delete WAIT[f];tt('No se pudo enviar la invitación. El jugador quizá esté desconectado.')}},0);
+}
+function join(f){
+ let c;c=ask(pid(f),{t:'join',f:S.name},r=>{if(r&&r.t=='go')startGuest(c,r.f);else{tt('La invitación ya no está disponible');try{c&&c.close()}catch(e){}}},1);
+}
+function spec(n){const s=FS[n];if(!s||!s.h)return;let c;c=ask(s.h,{t:'spec',f:S.name},r=>{if(r&&r.t=='sp'){bind(c);NET={role:'spec',conn:c};stopMM();G.on=1;G.ln=r.n[0];G.rn=r.n[1];show('');$('#pause').style.display='block';invUI()}else{tt('No se puede espectar esa partida');try{c&&c.close()}catch(e){}}},1)}
 function startHost(c,nm){NET={role:'host',conn:c,sp:[],h:{},pend:{},q:MM&&MM.q};stopMM(1);newGame();G.ln=S.name;G.rn=nm;invUI()}
 function startGuest(c,nm){nm=NM.test(nm||'')?nm:'rival';bind(c);NET={role:'guest',conn:c,hid:pid(nm.toLowerCase())};stopMM();G.on=1;G.st='serve';G.ps=G.cs=0;G.ln=nm;G.rn=S.name;show('');$('#pause').style.display='block';invUI()}
 function netStop(){const n=NET;NET=null;if(!n)return;[n.conn,...(n.sp||[])].forEach(c=>{try{c.close()}catch(e){}});if(n.q)try{n.q.destroy()}catch(e){}}
 function NI(){const h=NET.h,p=NET.pend;NET.pend={};return{left:h.left,right:h.right,jump:p.jump,hit:p.hit,set:p.set,block:p.block,style:p.style,save:p.save}}
-function net1(){const n=NET;if(!n||!n.conn.open)return;try{if(n.role=='guest'){const p=K.p;K.p={};n.conn.send({t:'in',h:{left:K.h.left,right:K.h.right},p,s:S.sty})}
-else if(n.role=='host'&&G.f%2==0){const o=q=>({x:q.x,y:q.y,vx:q.vx,vy:q.vy,a:q.a,stun:q.stun,sty:q.sty,dv:q.dv,dg:q.dg,scd:q.scd}),r=q=>q===P?'P':q===C?'C':'',m={t:'sn',p:o(P),c:o(C),b:B,n:[G.ln,G.rn],g:{st:G.st,ps:G.ps,cs:G.cs,srv:r(G.srv),cel:r(G.cel),msg:G.msg,mt:G.mt,sk:G.sk,fl:G.fl,hs:G.hs,tm:G.tm,win:G.win,danger:G.danger,cine:G.cine?Object.assign({},G.cine,{p:r(G.cine.p)}):null}};n.conn.send(m);n.sp.forEach(s=>s.open&&s.send(m))}}catch(e){}}
+function net1(){const n=NET;if(!n||!n.conn||!n.conn.open)return;try{if(n.role=='guest'){const p=K.p;K.p={};n.conn.send({t:'in',h:{left:K.h.left,right:K.h.right},p,s:S.sty})}
+ else if(n.role=='host'&&G.f%2==0){const o=q=>({x:q.x,y:q.y,vx:q.vx,vy:q.vy,a:q.a,stun:q.stun,sty:q.sty,dv:q.dv,dg:q.dg,scd:q.scd}),r=q=>q===P?'P':q===C?'C':'',m={t:'sn',p:o(P),c:o(C),b:B,n:[G.ln,G.rn],g:{st:G.st,ps:G.ps,cs:G.cs,srv:r(G.srv),cel:r(G.cel),msg:G.msg,mt:G.mt,sk:G.sk,fl:G.fl,hs:G.hs,tm:G.tm,win:G.win,danger:G.danger,cine:G.cine?Object.assign({},G.cine,{p:r(G.cine.p)}):null}};n.conn.send(m);n.sp.forEach(s=>s.open&&s.send(m))}}catch(e){}}
 function snap(m){const g=m.g,Q=k=>k=='P'?P:k=='C'?C:null;Object.assign(P,m.p);Object.assign(C,m.c);Object.assign(B,m.b);Object.assign(G,g,{srv:Q(g.srv),cel:Q(g.cel),cine:g.cine?Object.assign({},g.cine,{p:Q(g.cine.p)}):null,ln:m.n[0],rn:m.n[1]});G.on=1;
-const e=$('#end').classList.contains('on');if(G.st=='over'&&!e)endOn();else if(G.st!='over'&&e)show('')}
+ const e=$('#end').classList.contains('on');if(G.st=='over'&&!e)endOn();else if(G.st!='over'&&e)show('')}
 function endOn(){const r=NET.role,w=r=='guest'?G.cs>G.ps:G.ps>G.cs;$('#eT').textContent=r=='spec'?'FIN':w?'¡GANASTE!':'PERDISTE';$('#eT').style.color=r=='spec'?'#fff':w?'#4ade80':'#f87171';$('#eS').textContent=G.ps+' - '+G.cs;$('#eR').style.display=r=='host'?'':'none';show('end')}
 function mmUI(){const b=$('#bMM');if(b)b.textContent=MM?'🔎 BUSCANDO… (CANCELAR)':'🌐 BUSCAR PARTIDA'}
 function stopMM(keep){if(MM){clearTimeout(MM.t);if(MM.q&&!keep)try{MM.q.destroy()}catch(e){}}MM=null;mmUI()}
 function mm(n){
- if(!MM)return;if(!window.Peer){tt('No se pudo cargar el sistema online');stopMM();return}
- if(MM.q)try{MM.q.destroy()}catch(e){}clearTimeout(MM.t);const id='vc26q-'+n;let q;
- try{q=new Peer(id)}catch(e){tt('No se pudo iniciar la búsqueda');stopMM();return}MM.q=q;q.on('connection',bind);
- q.on('open',()=>{if(MM&&MM.q===q)MM.t=setTimeout(()=>{if(MM&&MM.q===q)mm(0)},5000+Math.random()*4000)});
+ if(!MM)return;if(!window.Peer){tt('No se pudo cargar PeerJS.');stopMM();return}
+ if(MM.q)try{MM.q.destroy()}catch(e){}clearTimeout(MM.t);
+ const id='voleycraft26q-'+n;let q;
+ try{q=new Peer(id,PEER_OPTIONS)}catch(e){tt('No se pudo iniciar la búsqueda');stopMM();return}
+ MM.q=q;const openGuard=setTimeout(()=>{if(MM&&MM.q===q&&!q.open){try{q.destroy()}catch(_){}MM.q=null;tt('El servidor de partidas tarda en responder. Probando otra sala…');mm((n+1)%3)}},15000);
+ q.on('connection',bind);
+ q.on('open',()=>{clearTimeout(openGuard);if(MM&&MM.q===q)MM.t=setTimeout(()=>{if(MM&&MM.q===q)mm((n+1)%3)},7000+Math.random()*3000)});
  q.on('error',e=>{
   if(!MM||MM.q!==q)return;
-  if(e.type!='unavailable-id'){tt('Error buscando partida: '+(e.type||'conexión'));stopMM();return}
+  clearTimeout(openGuard);
+  if(e.type!='unavailable-id'){
+   tt(peerErrorText(e.type));
+   MM.t=setTimeout(()=>{if(MM&&MM.q===q)mm((n+1)%3)},2500);return;
+  }
   try{q.destroy()}catch(_){}MM.q=null;let c;
-  c=ask(id,{t:'join',f:S.name},r=>{if(!MM)return;if(r&&r.t=='go')startGuest(c,r.f);else{try{c.close()}catch(e){}mm((n+1)%3)}},1)
+  c=ask(id,{t:'join',f:S.name},r=>{if(!MM)return;if(r&&r.t=='go')startGuest(c,r.f);else{try{c&&c.close()}catch(e){}mm((n+1)%3)}},1);
  });
 }
-$('#bMM').onclick=()=>{if(MM){stopMM();return}if(!ME||!ME.open){tt('Sin conexión online');return}MM={};mmUI();mm(0)};
+$('#bMM').onclick=()=>{
+ if(MM){stopMM();return}
+ if(!ME||!ME.open){tt('Conectando al servidor online…');net();return}
+ MM={};mmUI();mm(0);
+};
 $('#sBtn').onclick=()=>{const f=$('#sIn').value.trim().toLowerCase(),r=$('#sRes');if(!NM.test(f)||f==S.name.toLowerCase()){r.textContent='Escribe un usuario válido';return}r.textContent='Buscando…';
 ask(pid(f),{t:'ping',f:S.name},a=>{r.textContent='';if(!a||a.t!='st'){r.textContent='No se encontró o está desconectado';return}const l=document.createElement('span');l.textContent=f.toUpperCase()+(a.s=='play'?' · JUGANDO ':' · EN LÍNEA ');r.appendChild(l);if(a.s!='play'){const b=document.createElement('button');b.className='mb sm';b.textContent='INVITAR';b.onclick=()=>sendInv(f);r.appendChild(b)}})};
 $('#fAdd').onclick=()=>{const f=$('#fIn').value.trim().toLowerCase(),e=$('#fErr');e.style.color='';e.textContent='';if(!NM.test(f))e.textContent='Usuario inválido';else if(f==S.name.toLowerCase())e.textContent='Ese eres tú';else if(FD.fr.includes(f)||FD.ou.includes(f))e.textContent='Ya está agregado o pendiente';else{FD.ou.push(f);sv();$('#fIn').value='';e.style.color='#4ade80';e.textContent='Solicitud enviada: le llegará cuando esté en línea';poll();frUI()}};
