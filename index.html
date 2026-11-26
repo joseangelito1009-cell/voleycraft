@@ -51,6 +51,44 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .in{font:inherit;font-size:1.6cqw;padding:.9cqw;background:#000;color:#fff;border:.4cqw solid #888;width:24cqw;outline:none}
 #tt{position:absolute;bottom:3cqw;left:50%;transform:translateX(-50%);background:#000;border:.3cqw solid #fde047;color:#fff;padding:1cqw 2cqw;font-size:1.4cqw;z-index:12;display:none;text-align:center}
 #invb{position:absolute;top:1.2cqw;left:50%;transform:translateX(-50%);z-index:7;display:none;flex-direction:column;gap:.8cqw}
+/* Botón de códigos estilo Minecraft */
+.code-corner{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;z-index:6;min-width:0!important;padding:10px 14px!important;font:700 clamp(9px,1.25vw,14px)/1.2 'Courier New',monospace!important;letter-spacing:1px;background:linear-gradient(180deg,#36ed91 0%,#159653 48%,#086238 100%)!important;color:#fff7bd!important;border:3px solid #061b11!important;border-radius:0!important;box-shadow:inset -4px -4px #064329,inset 4px 4px #9affc0,0 0 0 3px #facc15,4px 4px 0 #000!important;text-shadow:2px 2px #064329!important}
+.code-corner:hover,.code-corner:focus-visible{background:linear-gradient(180deg,#72ffb2,#16a05b 55%,#08703b)!important;outline:2px solid #fff!important}
+#codes .code-panel{width:min(92vw,640px);max-height:92%;overflow:auto;display:flex;flex-direction:column;align-items:stretch;gap:clamp(10px,1.7vw,16px);padding:clamp(16px,3vw,28px);background:linear-gradient(145deg,#07543b 0%,#103c2d 48%,#08251e 100%);border:5px solid #061b11;box-shadow:inset 0 0 0 4px #25c879,inset 0 -12px rgba(0,0,0,.22),7px 7px 0 #000;text-align:center}
+#codes .code-brand{font:700 clamp(9px,1.2vw,12px)/1.4 'Courier New',monospace;letter-spacing:2px;color:#86efac;text-shadow:2px 2px #064329}
+#codes h2{font-size:clamp(13px,1.8vw,19px);line-height:1.6;color:#fde047;text-shadow:2px 2px #713f12}
+#codes .code-intro{font:700 clamp(11px,1.35vw,14px)/1.5 'Courier New',monospace;color:#eafff1}
+#codes .code-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:left}
+#codes .code-card{min-width:0;padding:10px 8px;background:linear-gradient(180deg,#173d2c,#0b281d);border:2px solid #36d78b;box-shadow:inset -3px -3px #061b11,inset 3px 3px #326b4d;color:#fff;font:700 clamp(9px,1.1vw,12px)/1.45 'Courier New',monospace;overflow-wrap:anywhere}
+#codes .code-card strong{display:block;color:#fde047;font-size:1.05em;margin-bottom:5px}
+#codes .code-card small{display:block;color:#c9f7dc;font-size:.9em}
+#codes .code-card.claimed{border-color:#facc15;opacity:.72}
+#codes .code-label{font:700 11px 'Courier New',monospace;color:#fff;text-align:left}
+#codes .code-input{width:100%;min-width:0;padding:13px 12px;background:#04160f;color:#fff;border:3px solid #facc15;outline:none;font:700 16px 'Courier New',monospace;text-align:center;text-transform:uppercase;box-shadow:inset 3px 3px #000}
+#codes .code-input:focus{border-color:#86efac;box-shadow:0 0 0 2px #14532d,inset 3px 3px #000}
+#codes .code-submit{font:900 clamp(11px,1.3vw,14px) 'Courier New',monospace;letter-spacing:1px;color:#fff;background:linear-gradient(#facc15,#ca8a04);border:3px solid #422006;box-shadow:inset 3px 3px #fef08a,inset -3px -3px #854d0e,4px 4px #000;padding:12px;cursor:pointer}
+#codes .code-submit:active{transform:translate(2px,2px);box-shadow:inset 3px 3px #854d0e,2px 2px #000}
+#codes .code-message{min-height:34px;padding:7px 9px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);font:700 12px/1.45 'Courier New',monospace;color:#fde68a}
+#codes .code-note{font:10px/1.5 'Courier New',monospace;color:#b7dfc6}
+@media(max-width:560px){.code-corner{top:10px!important;right:10px!important;padding:8px 10px!important;font-size:10px!important}}
+/* En móvil los controles ocupan menos espacio y dejan ver a ambos jugadores. */
+@media(max-width:760px){
+ #tc{padding:0 5px;bottom:max(5px,env(safe-area-inset-bottom,0px));gap:4px;opacity:.62;transition:opacity .12s ease}
+ #tc:focus-within{opacity:.96}
+ .g{gap:3px}
+ .g.l{grid-template-columns:repeat(2,clamp(34px,9.5vw,42px))}
+ .g.r{grid-template-columns:repeat(3,clamp(34px,9.5vw,42px))}
+ .tb{width:clamp(34px,9.5vw,42px);height:clamp(36px,7.2vh,44px);padding:1px;border-width:2px;border-radius:7px;font-size:clamp(6px,1.8vw,8px);line-height:1.05;box-shadow:inset -2px -2px rgba(0,0,0,.35),inset 2px 2px rgba(255,255,255,.16),0 1px 3px rgba(0,0,0,.35)}
+ .g.l .tb{font-size:clamp(17px,4.8vw,22px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #tc{bottom:max(3px,env(safe-area-inset-bottom,0px))}
+ .g.l{grid-template-columns:repeat(2,32px)}
+ .g.r{grid-template-columns:repeat(3,34px)}
+ .tb{width:34px;height:32px;font-size:6px}
+ .g.l .tb{font-size:16px}
+}
+.code-note-highlight{padding:12px 10px;background:linear-gradient(180deg,#14532d,#0b281d);border:2px solid #facc15;box-shadow:inset 2px 2px rgba(255,255,255,.12),3px 3px #000;color:#fde68a!important;font-weight:900!important}
 </style></head><body>
 <div id="wrap">
 <div id="stage"><canvas id="cv" width="900" height="480"></canvas>
@@ -62,7 +100,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <div class="scr on" id="load"><div class="logo">VOLEY<b>CRAFT</b></div><div class="trk"><div class="bl"></div></div><div class="bar"><i></i></div><div>Cargando…</div></div>
 
 <div id="invb"></div><div id="tt"></div>
-<div class="scr" id="menu"><button class="mb sm" id="bFr" style="position:absolute;top:1.2cqw;left:1.2cqw">👥 AMISTADES</button><div class="logo">VOLEY<b>CRAFT</b></div>
+<div class="scr" id="menu"><button class="mb sm" id="bFr" style="position:absolute;top:1.2cqw;left:1.2cqw">👥 AMISTADES</button><button class="mb code-corner" id="bCodes">✦ CÓDIGOS ✦</button><div class="logo">VOLEY<b>CRAFT</b></div>
 <button class="mb" id="bPlay" style="font-size:3.2cqw;padding:2.2cqw 6cqw;min-width:40cqw">🏐 JUGAR</button>
 <div style="display:flex;gap:2cqw"><button class="mb" id="bShop">🛒 TIENDA</button><button class="mb" id="bSet">⚙ AJUSTES</button></div>
 <div class="gold" id="mMoney"></div></div>
@@ -73,6 +111,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <div class="row"><input class="in" id="sIn" maxlength="12" placeholder="Usuario" autocomplete="off"><button class="mb sm" id="sBtn">🔎 BUSCAR JUGADOR</button></div><div id="sRes" class="gold" style="min-height:2em"></div><div style="display:flex;gap:1.5cqw;flex-wrap:wrap"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="bMM">🌐 BUSCAR PARTIDA</button><button class="mb sm on2" id="go">¡JUGAR!</button></div></div></div>
 
 <div class="scr" id="fr"><div class="pn"><h2>AMISTADES</h2><div class="row"><input class="in" id="fIn" maxlength="12" placeholder="Usuario del amigo" autocomplete="off"><button class="mb sm" id="fAdd">➕ AGREGAR</button></div><div class="err" id="fErr"></div><div id="fl" style="display:flex;flex-direction:column;gap:1cqw"></div><button class="mb sm" data-back>ATRÁS</button></div></div>
+<div class="scr" id="codes"><div class="code-panel"><div class="code-brand">✦ VOLEYCRAFT · RECOMPENSAS ✦</div><h2>BIENVENIDO A LA ZONA DE CÓDIGOS</h2><div class="code-intro">Los códigos oficiales se publican en nuestra página de códigos. Entra allí para descubrir los códigos disponibles y vuelve aquí para canjearlos.</div><div class="code-note code-note-highlight">📜 ¡NUEVOS CÓDIGOS Y RECOMPENSAS EN NUESTRA PÁGINA OFICIAL!</div><label class="code-label" for="codeInput">ESCRIBE TU CÓDIGO:</label><input class="code-input" id="codeInput" maxlength="32" placeholder="INTRODUCE EL CÓDIGO" autocomplete="off" spellcheck="false"><button class="code-submit" id="redeemCode">⛏ CANJEAR CÓDIGO</button><div class="code-message" id="codeMessage" aria-live="polite">Introduce un código que hayas conseguido en nuestra página.</div><div class="code-note" id="codeMoney">MONEDAS: $0 · Cada código se puede canjear una vez.</div><button class="mb sm" data-back>VOLVER AL MENÚ</button></div></div>
 <div class="scr" id="shop"><div class="pn"><div class="row"><h2>TIENDA DE ESTILOS</h2><span class="gold" id="sMoney"></span></div><div class="gold">Compra estilos con las monedas que ganes jugando.</div><div id="sItems" style="display:flex;flex-direction:column;gap:1.2cqw"></div><button class="mb sm" data-back>ATRÁS</button></div></div>
 
 <div class="scr" id="set"><div class="pn"><h2>AJUSTES · CONTROLES</h2><div id="keys" style="display:grid;grid-template-columns:1fr 1fr;gap:.8cqw 2cqw"></div><div>Toca un control y pulsa la tecla nueva.</div>
@@ -291,6 +330,37 @@ ss('vc_names',gs('vc_names',[]).concat(n.toLowerCase()));S.name=n;save();net();s
 $('#nm').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')$('#nOk').click()});
 function shopUI(){$('#sMoney').textContent='$'+S.money;const w=$('#sItems');w.innerHTML='';for(const k in ST){const s=ST[k],owned=S.owned.includes(k),equipped=S.sty===k,d=document.createElement('div');d.className='row';const info=document.createElement('div');info.style.flex='1';const title=document.createElement('div');title.style.color=s.c;title.textContent=s.n;const desc=document.createElement('div');desc.style.fontSize='1.2cqw';desc.textContent=s.d;const price=document.createElement('div');price.className='gold';price.textContent=owned?'COMPRADO':'$'+s.p;info.append(title,desc,price);const b=document.createElement('button');b.className='mb sm'+(equipped?' on2':'');if(equipped)b.textContent='EQUIPADO';else if(owned)b.textContent='EQUIPAR';else{b.textContent='COMPRAR $'+s.p;b.disabled=S.money<s.p}b.onclick=()=>{if(!owned){if(S.money<s.p){tt('No tienes suficientes monedas');return}S.money-=s.p;S.owned.push(k);S.sty=k}else S.sty=equipped?'':k;save();shopUI()};d.append(info,b);w.appendChild(d)}}
 $('#bShop').onclick=()=>{shopUI();show('shop')};
+/* ---------- códigos promocionales ---------- */
+const CODE_BOOK=Object.freeze({
+ voleygame:{money:500},
+ styles20:{money:1000},
+ herobrineprueba:{style:'herobrine'}
+});
+let redeemedCodes=gs('vc_redeemed_codes',[]);
+if(!Array.isArray(redeemedCodes))redeemedCodes=[];
+function updateCodesUI(){
+ // Los códigos se anuncian fuera del juego: aquí solo se muestra el formulario de canje.
+ $('#codeMoney').textContent='MONEDAS: $'+S.money+' · Los códigos se publican en nuestra página oficial.';
+}
+function redeemCode(){
+ const input=$('#codeInput'),message=$('#codeMessage'),code=input.value.trim().toLowerCase().replace(/\s+/g,'');
+ message.style.color='#fde68a';
+ if(!code){message.textContent='Escribe un código antes de canjearlo.';return}
+ const reward=CODE_BOOK[code];
+ if(!reward){message.style.color='#fca5a5';message.textContent='Ese código no existe. Revisa que esté bien escrito.';return}
+ if(redeemedCodes.includes(code)){message.style.color='#fca5a5';message.textContent='Ya canjeaste este código. ¡Solo se puede usar una vez!';return}
+ if(reward.money){S.money+=reward.money;message.textContent='¡CÓDIGO CANJEADO! Recibiste $'+reward.money+' monedas.'}
+ else if(reward.style==='herobrine'){
+  if(!S.owned.includes('herobrine'))S.owned.push('herobrine');
+  S.sty='herobrine';
+  message.textContent='¡HEROBRINE DESBLOQUEADO GRATIS! Ya es tuyo y está equipado.';
+ }
+ redeemedCodes.push(code);ss('vc_redeemed_codes',redeemedCodes);save();updateCodesUI();
+ $('#mMoney').textContent='$'+S.money+' monedas';input.value='';
+}
+$('#bCodes').onclick=()=>{updateCodesUI();$('#codeMessage').textContent='Introduce un código que hayas conseguido en nuestra página.';$('#codeMessage').style.color='#fde68a';$('#codeInput').value='';show('codes')};
+$('#redeemCode').onclick=redeemCode;
+$('#codeInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')redeemCode()});
 function keyLabel(code){return ({Space:'ESPACIO',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Enter:'ENTER'})[code]||String(code||'?').replace(/^Key/,'').replace(/^Arrow/,'↑')}
 function updateKeyHelp(){
  $('#khLeft').textContent=keyLabel(S.binds.left[0])+' / '+keyLabel(S.binds.right[0])+': MOVER';
@@ -314,6 +384,8 @@ function tch(){
 let ME=null,NET=null,MM=null,WAIT={},PQ={},FS={},INV=[],tries=0;
 let netRetryTimer=null,netOpening=false,peerLibRetries=0,pollBusy=false,netRetries=0;
 const FD={fr:gs('vc_fr',[]),rq:gs('vc_rq',[]),ou:gs('vc_ou',[])},sv=()=>{for(const k in FD)ss('vc_'+k,FD[k])},NM=/^[A-Za-z0-9_]{3,12}$/;
+for(const k of ['fr','rq','ou'])if(!Array.isArray(FD[k]))FD[k]=[];
+const friendPollAfter=Object.create(null);
 /* PeerJS exige que los IDs empiecen y terminen en caracteres alfanuméricos.
    El sufijo -p permite nombres válidos que terminan en guion bajo. */
 const pid=f=>'voleycraft26-'+String(f).toLowerCase()+'-p';
@@ -359,6 +431,8 @@ function net(){
  p.on('error',e=>{
   if(ME!==p)return;
   const type=e&&e.type||'unknown';
+  // peer-unavailable es normal al consultar amigos que están desconectados; no mostrar error abajo.
+  if(type==='peer-unavailable')return;
   if(type==='unavailable-id'){
    ME=null;netOpening=false;try{p.destroy()}catch(_){}
    if(++tries<3){scheduleNetRetry(2500)}
@@ -388,26 +462,33 @@ function ask(id,m,cb,keep){
  c.on('close',()=>{if(!done)finish(null)});
  return c;
 }
+function sendPeer(c,m){try{if(!c||!c.open)return false;c.send(m);return true}catch(_){return false}}
 function bind(c){
  if(c.__vcBound)return;c.__vcBound=true;
- c.on('data',m=>{try{hd(c,m)}catch(e){tt('Error al recibir datos online')}});
+ c.on('data',m=>{try{hd(c,m)}catch(_){/* Ignorar paquetes incompletos o conexiones cerradas */}});
  c.on('close',()=>{if(!NET)return;if(c===NET.conn){tt('La partida terminó: tu rival salió');toMenu()}else if(NET.sp)NET.sp=NET.sp.filter(s=>s!==c)});
  c.on('error',()=>{if(NET&&c===NET.conn)tt('Se perdió la conexión con el rival')});
 }
 function hd(c,m){if(!m)return;const t=m.t,f=NM.test(m.f||'')?m.f.toLowerCase():'';
- if(t=='ping'&&f){if(m.rq&&!FD.fr.includes(f)&&!FD.rq.includes(f)){FD.rq.push(f);sv();frUI()}c.send({t:'st',s:NET&&NET.role!='spec'?'play':'on',h:NET?(NET.role=='host'?ME.id:NET.hid):'',fr:FD.fr.includes(f)?1:0})}
- else if(t=='inv'&&f){if(!INV.includes(f))INV.push(f);invUI();c.send({t:'ok'})}
- else if(t=='join'&&f){if((WAIT[f]||MM)&&!NET){delete WAIT[f];startHost(c,f);c.send({t:'go',f:S.name})}else c.send({t:'no'})}
- else if(t=='spec'&&f){if(NET&&NET.role=='host'){NET.sp.push(c);c.send({t:'sp',n:[G.ln,G.rn]})}else c.send({t:'no'})}
+ if(t=='ping'&&f){if(m.rq&&!FD.fr.includes(f)&&!FD.rq.includes(f)){FD.rq.push(f);sv();frUI()}sendPeer(c,{t:'st',s:NET&&NET.role!='spec'?'play':'on',h:NET?(NET.role=='host'?ME.id:NET.hid):'',fr:FD.fr.includes(f)?1:0})}
+ else if(t=='inv'&&f){if(!INV.includes(f))INV.push(f);invUI();sendPeer(c,{t:'ok'})}
+ else if(t=='join'&&f){if((WAIT[f]||MM)&&!NET){delete WAIT[f];startHost(c,f);sendPeer(c,{t:'go',f:S.name})}else sendPeer(c,{t:'no'})}
+ else if(t=='spec'&&f){if(NET&&NET.role=='host'){NET.sp.push(c);sendPeer(c,{t:'sp',n:[G.ln,G.rn]})}else sendPeer(c,{t:'no'})}
  else if(NET&&c===NET.conn){if(t=='in'&&NET.role=='host'){NET.h=m.h||{};for(const k in m.p||{})NET.pend[k]=1;C.sty=ST[m.s]?m.s:''}else if(t=='sn'&&NET.role!='host')snap(m)}
 }
 function poll(){
  if(NET||pollBusy||!ME||!ME.open)return;
- const friends=[...new Set(FD.fr.concat(FD.ou))];if(!friends.length)return;
+ const now=Date.now();
+ const all=[...new Set(FD.fr.concat(FD.ou))];
+ const friends=all.filter(f=>now>=(friendPollAfter[f]||0));
+ if(!friends.length)return;
  pollBusy=true;let left=friends.length;
  const completed=()=>{left--;if(left<=0)pollBusy=false};
  friends.forEach(f=>ask(pid(f),{t:'ping',f:S.name,rq:FD.ou.includes(f)?1:0},r=>{
-  const o=FS[f]=r&&r.t=='st'?{s:r.s,h:r.h}:{s:'off'};
+  const online=!!(r&&r.t=='st');
+  const o=FS[f]=online?{s:r.s,h:r.h}:{s:'off'};
+  // Los usuarios desconectados se vuelven a consultar más tarde, sin generar avisos de error.
+  friendPollAfter[f]=Date.now()+(online?8500:25000);
   if(r&&r.fr&&FD.ou.includes(f)){FD.ou=FD.ou.filter(n=>n!=f);if(!FD.fr.includes(f))FD.fr.push(f);sv();tt(f.toUpperCase()+' aceptó tu solicitud')}
   if(PQ[f]&&o.s=='on'){delete PQ[f];sendInv(f)}
   frUI();completed();
@@ -459,14 +540,14 @@ $('#bMM').onclick=()=>{
 };
 $('#sBtn').onclick=()=>{const f=$('#sIn').value.trim().toLowerCase(),r=$('#sRes');if(!NM.test(f)||f==S.name.toLowerCase()){r.textContent='Escribe un usuario válido';return}r.textContent='Buscando…';
 ask(pid(f),{t:'ping',f:S.name},a=>{r.textContent='';if(!a||a.t!='st'){r.textContent='No se encontró o está desconectado';return}const l=document.createElement('span');l.textContent=f.toUpperCase()+(a.s=='play'?' · JUGANDO ':' · EN LÍNEA ');r.appendChild(l);if(a.s!='play'){const b=document.createElement('button');b.className='mb sm';b.textContent='INVITAR';b.onclick=()=>sendInv(f);r.appendChild(b)}})};
-$('#fAdd').onclick=()=>{const f=$('#fIn').value.trim().toLowerCase(),e=$('#fErr');e.style.color='';e.textContent='';if(!NM.test(f))e.textContent='Usuario inválido: usa 3-12 letras, números o _';else if(f==S.name.toLowerCase())e.textContent='No puedes agregarte a ti mismo';else if(FD.fr.includes(f))e.textContent='Ese jugador ya está en tus amistades';else if(FD.ou.includes(f))e.textContent='Ya tienes una solicitud pendiente para ese jugador';else if(FD.rq.includes(f)){FD.rq=FD.rq.filter(n=>n!==f);if(!FD.fr.includes(f))FD.fr.push(f);sv();$('#fIn').value='';e.style.color='#4ade80';e.textContent='¡Solicitud aceptada! Ahora son amigos';poll();frUI()}else{FD.ou.push(f);sv();$('#fIn').value='';e.style.color='#4ade80';e.textContent='Solicitud enviada. Se entregará cuando el jugador esté en línea';poll();frUI()}};
+$('#fAdd').onclick=()=>{const f=$('#fIn').value.trim().toLowerCase(),e=$('#fErr');e.style.color='';e.textContent='';if(!NM.test(f))e.textContent='Usuario inválido: usa 3-12 letras, números o _';else if(f==S.name.toLowerCase())e.textContent='No puedes agregarte a ti mismo';else if(FD.fr.includes(f))e.textContent='Ese jugador ya está en tus amistades';else if(FD.ou.includes(f))e.textContent='Ya tienes una solicitud pendiente para ese jugador';else if(FD.rq.includes(f)){FD.rq=FD.rq.filter(n=>n!==f);if(!FD.fr.includes(f))FD.fr.push(f);sv();$('#fIn').value='';e.style.color='#4ade80';e.textContent='¡Solicitud aceptada! Ahora son amigos';poll();frUI()}else{FD.ou.push(f);friendPollAfter[f]=0;sv();$('#fIn').value='';e.style.color='#4ade80';e.textContent='Solicitud guardada. Se enviará cuando ese jugador esté en línea.';poll();frUI()}};
 ['#sIn','#fIn'].forEach(q=>$(q).addEventListener('keydown',e=>e.stopPropagation()));
 $('#bFr').onclick=()=>{if(!S.name){$('#nerr').textContent='';$('#nm').value='';show('name')}else if(!S.tutorialDone){tt('Completa el tutorial de 2 puntos para desbloquear amistades');startTutorial()}else{frUI();poll();show('fr')}};
 function invUI(){const w=$('#invb');w.innerHTML='';INV.forEach(n=>{const d=document.createElement('div');d.className='pn';d.style.cssText='width:auto;flex-direction:row;align-items:center;padding:1cqw 1.6cqw;font-size:1.4cqw';const s=document.createElement('span');s.textContent='🏐 '+n.toUpperCase()+' te está invitando a una partida';d.appendChild(s);[['ACEPTAR',1],['RECHAZAR',0]].forEach(([t,a])=>{const b=document.createElement('button');b.className='mb sm'+(a?' on2':'');b.textContent=t;b.onclick=()=>{INV=INV.filter(x=>x!=n);invUI();if(a)join(n)};d.appendChild(b)});w.appendChild(d)});w.style.display=INV.length&&!G.on?'flex':'none'}
 function frUI(){$('#bFr').textContent=S.tutorialDone?'👥 AMISTADES'+(FD.rq.length?' ('+FD.rq.length+')':''):'🔒 AMISTADES (TRAS TUTORIAL)';const w=$('#fl');w.innerHTML='';
 const mk=(t,fn)=>{const b=document.createElement('button');b.className='mb sm';b.textContent=t;b.onclick=fn;return b},row=(n,tx,col,bs)=>{const d=document.createElement('div');d.className='row';const a=document.createElement('div');a.style.cssText='flex:1;color:'+col;a.textContent=n.toUpperCase()+' · '+tx;d.appendChild(a);bs.forEach(b=>d.appendChild(b));w.appendChild(d)};
 FD.rq.forEach(n=>row(n,'te manda solicitud','#fde047',[mk('ACEPTAR',()=>{FD.rq=FD.rq.filter(x=>x!=n);if(!FD.fr.includes(n))FD.fr.push(n);sv();poll();frUI()}),mk('RECHAZAR',()=>{FD.rq=FD.rq.filter(x=>x!=n);sv();frUI()})]));
-FD.ou.forEach(n=>row(n,'solicitud pendiente','#aaa',[mk('CANCELAR',()=>{FD.ou=FD.ou.filter(x=>x!=n);sv();frUI()})]));
+FD.ou.forEach(n=>row(n,'solicitud pendiente','#aaa',[mk('CANCELAR',()=>{FD.ou=FD.ou.filter(x=>x!=n);delete friendPollAfter[n];sv();frUI()})]));
 FD.fr.forEach(n=>{const s=(FS[n]||{}).s||'off',p=s=='play';row(n,p?'JUGANDO PARTIDA':s=='on'?'EN LÍNEA':'OFFLINE',p?'#fde047':s=='on'?'#4ade80':'#888',[...(p?[mk('ESPECTAR',()=>spec(n))]:[]),...(s!='off'?[mk(p?'INVITAR AL SALIR':'INVITAR',()=>{if(p){PQ[n]=1;tt('Se invitará cuando termine su partida')}else sendInv(n)})]:[])])});
 if(!w.children.length)w.textContent='Aún no tienes amistades'}
 /* ---------- inicio ---------- */
