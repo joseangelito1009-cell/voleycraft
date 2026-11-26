@@ -3,6 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VoleyCraft</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%230b3b2c%22/%3E%3Cpath d=%22M9 32h46M32 9v46%22 stroke=%22%23facc15%22 stroke-width=%224%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23fff%22 stroke=%22%231d4ed8%22 stroke-width=%224%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <style>
 :root{--bg:#0b1020;--ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px);width:100%;height:100%;overflow:hidden}
@@ -89,6 +95,26 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
  .g.l .tb{font-size:16px}
 }
 .code-note-highlight{padding:12px 10px;background:linear-gradient(180deg,#14532d,#0b281d);border:2px solid #facc15;box-shadow:inset 2px 2px rgba(255,255,255,.12),3px 3px #000;color:#fde68a!important;font-weight:900!important}
+
+/* Tienda ampliada para el catálogo de estilos */
+#shop .pn{width:min(94vw,760px);max-height:92%;gap:12px;padding:clamp(12px,2.2vw,22px)}
+#sItems>.row{align-items:center;gap:10px;padding:9px 0;border-bottom:2px solid rgba(255,255,255,.12)}
+#sItems>.row>div:first-child{min-width:0}
+#sItems>.row>div:first-child>div:first-child{font-size:clamp(9px,1.15vw,13px);line-height:1.5}
+#sItems>.row>div:first-child>div:nth-child(2){font:11px/1.4 'Courier New',monospace;color:#e5e7eb;margin-top:3px}
+#sItems>.row>div:first-child>div:nth-child(3){font:700 10px 'Courier New',monospace;margin-top:5px}
+@media(max-width:600px){#sItems>.row{align-items:flex-start}#sItems>.row .mb{font-size:8px!important;padding:7px 8px!important;white-space:nowrap}#sItems>.row>div:first-child>div:nth-child(2){font-size:10px}}
+/* Acceso compacto para instalar VoleyCraft como aplicación */
+.download-game-btn{font:700 clamp(9px,1.15vw,12px)/1.2 'Courier New',monospace!important;letter-spacing:1px!important;color:#fff!important;background:linear-gradient(#22c55e,#15803d)!important;border:2px solid #052e16!important;box-shadow:inset 2px 2px #86efac,inset -3px -3px #14532d,3px 3px #000!important;padding:8px 13px!important;min-width:0!important;text-shadow:1px 1px #14532d!important}
+.download-game-btn:hover{background:linear-gradient(#4ade80,#16a34a)!important}
+#install .install-panel{width:min(92vw,560px);max-height:92%;overflow:auto;display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:clamp(16px,3vw,28px);background:linear-gradient(145deg,#1e3a8a,#172554 55%,#0b1020);border:5px solid #050b1c;box-shadow:inset 0 0 0 3px #60a5fa,inset 0 -10px rgba(0,0,0,.2),7px 7px #000;text-align:center}
+#install h2{font-size:clamp(13px,1.8vw,20px);line-height:1.6;color:#fde047;text-shadow:2px 2px #713f12}
+#install .install-copy{font:700 clamp(11px,1.3vw,14px)/1.55 'Courier New',monospace;color:#e5efff}
+#install .install-option{font:900 clamp(11px,1.4vw,15px) 'Courier New',monospace;color:#fff;border:3px solid #050b1c;padding:14px 12px;box-shadow:inset 3px 3px rgba(255,255,255,.28),inset -3px -3px rgba(0,0,0,.3),4px 4px #000;cursor:pointer}
+#installAndroid{background:linear-gradient(#22c55e,#166534)}#installWindows{background:linear-gradient(#3b82f6,#1e40af)}#installIOS{background:linear-gradient(#64748b,#334155)}.install-html-download{display:block;text-decoration:none;text-align:center;background:linear-gradient(#facc15,#a16207);color:#211300!important}
+#installMessage{min-height:52px;padding:9px 10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);font:700 12px/1.5 'Courier New',monospace;color:#fde68a}
+#install .install-foot{font:10px/1.5 'Courier New',monospace;color:#cbd5e1}
+@media(max-width:560px){.download-game-btn{font-size:9px!important;padding:7px 10px!important}#install .install-option{padding:12px 8px}}
 </style></head><body>
 <div id="wrap">
 <div id="stage"><canvas id="cv" width="900" height="480"></canvas>
@@ -103,6 +129,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <div class="scr" id="menu"><button class="mb sm" id="bFr" style="position:absolute;top:1.2cqw;left:1.2cqw">👥 AMISTADES</button><button class="mb code-corner" id="bCodes">✦ CÓDIGOS ✦</button><div class="logo">VOLEY<b>CRAFT</b></div>
 <button class="mb" id="bPlay" style="font-size:3.2cqw;padding:2.2cqw 6cqw;min-width:40cqw">🏐 JUGAR</button>
 <div style="display:flex;gap:2cqw"><button class="mb" id="bShop">🛒 TIENDA</button><button class="mb" id="bSet">⚙ AJUSTES</button></div>
+<button class="mb sm download-game-btn" id="bDownload">⬇ DESCARGAR JUEGO</button>
 <div class="gold" id="mMoney"></div></div>
 
 <div class="scr" id="name"><div class="pn" style="align-items:center;width:52cqw"><h2>ELIGE TU NOMBRE</h2><input id="nm" maxlength="12" placeholder="Nombre" autocomplete="off"><div class="err" id="nerr"></div><div style="display:flex;gap:1.5cqw"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="nOk">CONFIRMAR</button></div></div></div>
@@ -112,6 +139,8 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 
 <div class="scr" id="fr"><div class="pn"><h2>AMISTADES</h2><div class="row"><input class="in" id="fIn" maxlength="12" placeholder="Usuario del amigo" autocomplete="off"><button class="mb sm" id="fAdd">➕ AGREGAR</button></div><div class="err" id="fErr"></div><div id="fl" style="display:flex;flex-direction:column;gap:1cqw"></div><button class="mb sm" data-back>ATRÁS</button></div></div>
 <div class="scr" id="codes"><div class="code-panel"><div class="code-brand">✦ VOLEYCRAFT · RECOMPENSAS ✦</div><h2>BIENVENIDO A LA ZONA DE CÓDIGOS</h2><div class="code-intro">Los códigos oficiales se publican en nuestra página de códigos. Entra allí para descubrir los códigos disponibles y vuelve aquí para canjearlos.</div><div class="code-note code-note-highlight">📜 ¡NUEVOS CÓDIGOS Y RECOMPENSAS EN NUESTRA PÁGINA OFICIAL!</div><label class="code-label" for="codeInput">ESCRIBE TU CÓDIGO:</label><input class="code-input" id="codeInput" maxlength="32" placeholder="INTRODUCE EL CÓDIGO" autocomplete="off" spellcheck="false"><button class="code-submit" id="redeemCode">⛏ CANJEAR CÓDIGO</button><div class="code-message" id="codeMessage" aria-live="polite">Introduce un código que hayas conseguido en nuestra página.</div><div class="code-note" id="codeMoney">MONEDAS: $0 · Cada código se puede canjear una vez.</div><button class="mb sm" data-back>VOLVER AL MENÚ</button></div></div>
+<div class="scr" id="install"><div class="install-panel"><div style="font:700 11px 'Courier New',monospace;color:#93c5fd;letter-spacing:2px">VOLEYCRAFT · INSTALACIÓN DIRECTA</div><h2>¡JUEGA EN TU DISPOSITIVO!</h2><div class="install-copy">No necesitas ZIP ni descomprimir archivos. Instala VoleyCraft directamente desde el navegador o descarga una copia HTML del juego.</div><button type="button" class="install-option" id="installAndroid">📱 ANDROID · AÑADIR / INSTALAR</button><button type="button" class="install-option" id="installWindows">🖥 PC · INSTALAR COMO APP</button><button type="button" class="install-option" id="installIOS">🍎 IPHONE / IPAD · AÑADIR</button><a class="install-option install-html-download" id="downloadHtml" href="./index.html" download="VoleyCraft.html">⬇ DESCARGAR ARCHIVO HTML</a><div id="installMessage" aria-live="polite">Elige tu dispositivo para ver cómo instalar VoleyCraft.</div><div class="install-foot">La instalación crea un acceso como aplicación desde el navegador. El archivo HTML es una copia del juego; no es un APK ni un EXE nativo.</div><button class="mb sm" data-back>VOLVER AL MENÚ</button></div></div>
+
 <div class="scr" id="shop"><div class="pn"><div class="row"><h2>TIENDA DE ESTILOS</h2><span class="gold" id="sMoney"></span></div><div class="gold">Compra estilos con las monedas que ganes jugando.</div><div id="sItems" style="display:flex;flex-direction:column;gap:1.2cqw"></div><button class="mb sm" data-back>ATRÁS</button></div></div>
 
 <div class="scr" id="set"><div class="pn"><h2>AJUSTES · CONTROLES</h2><div id="keys" style="display:grid;grid-template-columns:1fr 1fr;gap:.8cqw 2cqw"></div><div>Toca un control y pulsa la tecla nueva.</div>
@@ -130,7 +159,26 @@ const gs=(k,d)=>{try{const v=LS.getItem(k);return v==null?d:JSON.parse(v)}catch(
 const DB={left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],jump:['Space','KeyW','ArrowUp'],hit:['KeyE'],set:['KeyQ'],block:['KeyR'],style:['KeyF'],save:['KeyS']};
 const ACT={left:'Izquierda',right:'Derecha',jump:'Saltar',hit:'Remate/Recibir',set:'Colocar',block:'Bloquear',style:'Estilo',save:'Salvar'};
 const LV=['Fácil','Normal','Difícil','Experto','Leyenda'];
-const ST={pico:{n:'Pico de Diamante',c:'#16c7ad',p:300,d:'Salta y golpea con un pico de diamante estilo Minecraft. Si marcas el punto, aparece un corazón hardcore sobre el rival.'},lanza:{n:'Estilo Lanza',c:'#38bdf8',p:550,d:'Desde el piso: lanzas la bola al techo y cae al otro lado.'},mazo:{n:'Estilo Mazo',c:'#facc15',p:800,d:'Desde el piso: mazazo con onda de choque que aturde al rival.'},herobrine:{n:'Estilo Herobrine',c:'#f5f5f5',p:3000,d:'Solo al sacar: invoca un rayo de Minecraft y manda la bola al suelo a velocidad brutal.'}};
+const ST={
+ pico:{n:'Pico de Diamante',c:'#16c7ad',p:300,d:'Cinemática con pico de diamante Minecraft. Si marcas el punto aparece un corazón hardcore sobre el rival.'},
+ lanza:{n:'Estilo Lanza',c:'#38bdf8',p:550,d:'Lanza la pelota hasta el techo y haz que caiga al otro lado.'},
+ mazo:{n:'Estilo Mazo',c:'#facc15',p:800,d:'Golpea el suelo con un mazo de bloques y crea una onda de choque.'},
+ herobrine:{n:'Estilo Herobrine',c:'#f5f5f5',p:3000,d:'Al sacar invoca un rayo pixelado de Minecraft y dispara la pelota a gran velocidad.'},
+ enderman:{n:'Estilo Enderman',c:'#bd72ff',p:2500,d:'Parpadea con partículas moradas y aparece junto a la pelota para rematarla.'},
+ blaze:{n:'Estilo Blaze',c:'#ff9d24',p:2800,d:'Carga la pelota con fuego y deja una estela de partículas ardientes.'},
+ warden:{n:'Estilo Warden',c:'#38b6aa',p:3500,d:'Libera una onda sónica azul inspirada en el ataque del Warden.'},
+ wither:{n:'Estilo Wither',c:'#8b82a8',p:4000,d:'Invoca calaveras oscuras que acompañan un remate explosivo.'},
+ diamond:{n:'Estilo Diamante',c:'#58e5ee',p:1500,d:'Armadura de diamante y un golpe helado con cristales celestes.'},
+ creeper:{n:'Estilo Creeper',c:'#70c83d',p:1800,d:'Carga la pelota como un Creeper y provoca una explosión verde cuadrada.'},
+ netherite:{n:'Estilo Netherita',c:'#a58c80',p:2000,d:'Desenvaina una espada de netherita y corta el aire con un remate rápido.'},
+ slime:{n:'Estilo Slime',c:'#86ee62',p:1200,d:'Rebota como un Slime y manda la pelota en un arco muy alto.'},
+ guardian:{n:'Estilo Guardián',c:'#ed9c49',p:4500,d:'Un guardián apunta con su láser y dispara la pelota en línea recta.'},
+ zeus:{n:'Estilo Zeus',c:'#f8df67',p:5000,d:'Un rayo anguloso de bloques ilumina la cancha y acelera la pelota.'},
+ void:{n:'Estilo Void',c:'#9c72ff',p:6000,d:'Abre portales morados y hace reaparecer la pelota en otro punto.'}
+};
+const ADVANCED_STYLES=new Set(['enderman','blaze','warden','wither','diamond','creeper','netherite','slime','guardian','zeus','void']);
+const STYLE_FX={enderman:'E',blaze:'B',warden:'W',wither:'I',diamond:'D',creeper:'C',netherite:'N',slime:'S',guardian:'G',zeus:'Z',void:'V'};
+const STYLE_COLOR={enderman:'#bd72ff',blaze:'#ff9d24',warden:'#38b6aa',wither:'#a59bbf',diamond:'#58e5ee',creeper:'#70c83d',netherite:'#a58c80',slime:'#86ee62',guardian:'#ed9c49',zeus:'#f8df67',void:'#9c72ff'};
 const S={name:gs('vc_name',''),money:gs('vc_money',0),sty:gs('vc_sty',''),owned:gs('vc_owned',[]),tutorialDone:gs('vc_tutorial_done',false),snd:gs('vc_snd',true),touch:gs('vc_touch','auto'),lv:gs('vc_lv',1),win:gs('vc_win',7),binds:gs('vc_binds',JSON.parse(JSON.stringify(DB)))};
 if(!Array.isArray(S.owned))S.owned=[];
 if(S.sty&&!S.owned.includes(S.sty))S.sty='';
@@ -150,10 +198,18 @@ for(let r=0;r<6;r++){c.fillStyle=r%2?'#a0a8b6':'#9099a9';c.fillRect(385,140+r*32
 c.fillStyle='#4b5262';[245,655].forEach(p=>c.fillRect(p,48,26,300));
 c.fillStyle='#4b5262';c.fillRect(0,332,W,40);for(let i=0;i<W/30;i++)for(let j=0;j<2;j++){c.fillStyle=(i+j)%2?'#5d6679':'#6b7487';c.fillRect(i*30,332+j*20,30,20)}
 c.fillStyle='#1f2937';c.fillRect(0,326,W,6);
-for(const bx of[6,W-134]){c.fillStyle='#0f172a';c.fillRect(bx,120,128,120);c.strokeStyle='#64748b';c.lineWidth=3;c.strokeRect(bx,120,128,120);c.fillStyle='#fff';c.beginPath();c.arc(bx+64,152,15,0,7);c.fill();c.strokeStyle='#2563eb';c.lineWidth=2;c.beginPath();c.arc(bx+64,152,10,.4,2.6);c.stroke();c.font='11px "Press Start 2P",monospace';c.textAlign='center';c.fillStyle='#fff';c.fillText('VOLEY',bx+34,200);c.fillStyle='#60a5fa';c.fillText('CRAFT',bx+94,200)}
-c.fillStyle='#1e3a8a';c.fillRect(0,372,W,20);c.fillStyle='#2f4fb0';c.fillRect(0,372,W,4);
-for(let y=392,j=0;y<H;y+=12,j++){for(let px=0;px<W;px+=60){const o=(j%2)*30+(rn(j,px)*20|0);const xx=px-o;c.fillStyle=['#e9a53f','#dd9830','#f0b04e'][(rn(px,j)*3|0)];c.fillRect(xx,y,60,12);c.fillStyle='rgba(120,60,0,.35)';c.fillRect(xx,y,1,12);c.fillRect(xx,y+11,60,1)}}
+// Se quitaron los antiguos letreros VOLEYCRAFT de las dos esquinas.
+c.fillStyle='#172554';c.fillRect(0,372,W,20);c.fillStyle='#3b82f6';c.fillRect(0,372,W,4);c.fillStyle='#93c5fd';c.fillRect(0,388,W,4);
+// Gradas con franjas de bloques y banderines de estadio.
+for(let k=0;k<9;k++){const bx=25+k*106;c.fillStyle=k%2?'#b45309':'#15803d';c.fillRect(bx,116,44,5);c.fillStyle='#fef3c7';c.fillRect(bx+7,121,30,3)}
+// Cancha de madera Minecraft: tablones, juntas y bordes de piedra.
+c.fillStyle='#78350f';c.fillRect(0,392,W,88);
+for(let y=392,j=0;y<H;y+=12,j++){for(let px=0;px<W;px+=60){const o=(j%2)*30+(rn(j,px)*12|0);const xx=px-o;c.fillStyle=['#c47a32','#d9903c','#b96c2c'][(rn(px,j)*3|0)];c.fillRect(xx,y,60,12);c.fillStyle='rgba(70,35,12,.42)';c.fillRect(xx,y,2,12);c.fillRect(xx,y+11,60,1);c.fillStyle='rgba(255,220,150,.16)';c.fillRect(xx+4,y+2,20,2)}}
+c.fillStyle='#334155';c.fillRect(0,388,W,5);c.fillStyle='#f8fafc';c.fillRect(0,398,W,3);
 c.strokeStyle='#fff';c.lineWidth=4;c.strokeRect(70,402,W-140,66);c.beginPath();c.moveTo(NX,402);c.lineTo(NX,468);c.stroke();
+// Panel de estadio con marcador decorativo y focos de redstone.
+c.fillStyle='#111827';c.fillRect(348,104,204,34);c.strokeStyle='#64748b';c.lineWidth=3;c.strokeRect(348,104,204,34);c.fillStyle='#facc15';c.font='10px "Press Start 2P",monospace';c.textAlign='center';c.fillText('VOLEYCRAFT',450,118);c.fillStyle='#86efac';c.font='7px "Press Start 2P",monospace';c.fillText('BLOCK ARENA',450,131);
+[24,876].forEach(lx=>{c.fillStyle='#475569';c.fillRect(lx,52,8,52);c.fillStyle='#fef08a';c.fillRect(lx-5,46,18,8);c.fillStyle='rgba(250,204,21,.18)';c.fillRect(lx-16,54,40,50)});
 c.fillStyle='#1e3a8a';c.fillRect(0,0,0,0)})();
 const CL=[[60,70,1.1,.2],[330,40,1.3,.12],[600,95,1,.17],[800,58,1.2,.1]];
 /* ---------- estado ---------- */
@@ -162,7 +218,7 @@ const P=mkP(1,['#16161d','#2b2b36'],'',10),C=mkP(-1,['#f5f5f5','#cbd5e1'],'CPU',
 const B={x:NX,y:200,vx:0,vy:0,rot:0,ls:0,n:0,fx:'',pico:0,od:1};
 const G={on:0,st:'menu',f:0,lv:S.lv,win:S.win,ps:0,cs:0,srv:P,sw:0,tm:0,msg:'',mt:0,sk:0,hs:0,fl:0,cine:null,cel:null,last:P,danger:0,tutorial:false,heart:null};
 let FX=[],TR=[];
-const DUR={spike:20,receive:18,set:16,block:26,dive:32,serve:26,lanza:30,mazo:32,pico:70};
+const DUR={spike:20,receive:18,set:16,block:26,dive:32,serve:26,lanza:30,mazo:32,pico:70,herobrine:70,enderman:32,blaze:30,warden:32,wither:34,diamond:30,creeper:32,netherite:28,slime:32,guardian:30,zeus:36,void:34};
 const msg=t=>{G.msg=t;G.mt=90};
 const parts=(px,py,c,n=10,s=4)=>{for(let i=0;i<n;i++)FX.push({x:px,y:py,vx:(Math.random()-.5)*s*2,vy:(Math.random()-.8)*s*1.6,l:26+Math.random()*14,s:3+Math.random()*4,c})};
 function reset(srv){G.srv=srv;G.st='serve';G.sw=0;G.cel=null;G.heart=null;for(const p of[P,C]){p.x=p.d>0?110:790;p.y=FL;p.vx=p.vy=0;p.a=null;p.stun=0;p.dg=0}C.err=(Math.random()-.5)*(130-22*G.lv);C.sp=2.6+.55*G.lv;P.sty=S.sty;Object.assign(B,{vx:0,vy:0,ls:0,n:0,fx:'',pico:0});TR=[]}
@@ -178,37 +234,86 @@ if(b.pico){b.x+=b.vx;b.y+=b.vy}else{b.vy+=GB;b.x+=b.vx;b.y+=b.vy}b.rot+=b.vx*.05
 if(b.x<R){b.x=R;b.vx=Math.abs(b.vx)*.8}if(b.x>W-R){b.x=W-R;b.vx=-Math.abs(b.vx)*.8}
 if(b.y<CE+R){b.y=CE+R;if(b.fx=='L'){b.fx='l';b.pico=0;const tx=NX+b.od*(60+Math.random()*300);aim(tx,13);G.sk=12;G.hs=4;parts(b.x,b.y,'#7dd3fc',16,5);snd(120,.2,'sawtooth',.08)}else{b.vy=Math.abs(b.vy)*.7;snd(200,.05)}}
 if(!b.pico&&G.st!='point'){const nx=Math.max(NX-5,Math.min(b.x,NX+5)),ny=Math.max(NT,Math.min(b.y,FL)),dx=b.x-nx,dy=b.y-ny;if(dx*dx+dy*dy<R*R){if(Math.abs(dx)>=Math.abs(dy)&&b.y>NT){b.x=nx+(dx>=0?1:-1)*R;b.vx=-b.vx*.45}else{b.y=ny-R;b.vy=-Math.abs(b.vy)*.5;b.vx*=.8}snd(150,.05)}}
-if(b.y>=FL-R){b.y=FL-R;if(G.st=='play'||G.st=='cine'){const w=b.x<NX?C:P;if(b.fx=='M'){const v=w;if(Math.abs(v.x-b.x)<170){v.stun=75;parts(v.x,FL,'#facc15',20,6)}G.sk=18}point(w)}else{b.vy=-Math.abs(b.vy)*.4;b.vx*=.8}}}
+if(b.y>=FL-R){b.y=FL-R;if(G.st=='play'||G.st=='cine'){const w=b.x<NX?C:P;if(b.fx=='M'){const v=w;if(Math.abs(v.x-b.x)<170){v.stun=75;parts(v.x,FL,'#facc15',20,6)}G.sk=18}if(b.fx==='C'){G.sk=20;G.fl=7;parts(b.x,FL-15,'#86efac',34,8);parts(b.x,FL-22,'#4d7c0f',18,6)}if(b.fx==='I'){parts(b.x,FL-18,'#94a3b8',22,6);G.sk=12}point(w)}else{b.vy=-Math.abs(b.vy)*.4;b.vx*=.8}}}
 function point(w){if(G.st=='point')return;const picoPoint=B.fx==='P';if(P.a&&P.a.type==='herobrine')P.a=null;if(C.a&&C.a.type==='herobrine')C.a=null;G.cine=null;G.st='point';G.tm=0;G.last=w;G.cel=w;w===P?G.ps++:G.cs++;if(picoPoint)G.heart={side:w===P?'C':'P',t:105};if(G.tutorial)msg(w===P?(G.ps>=2?'¡TUTORIAL SUPERADO!':'¡BIEN! CONSIGUE UN PUNTO MÁS'):'¡TUTORIAL TE MARCÓ! SIGUE INTENTANDO');else msg(NET?(w===P?'¡PUNTO DE '+(G.ln||'ANFITRIÓN')+'!':'¡PUNTO DE '+(G.rn||'RIVAL')+'!'):(w===P?'¡PUNTO!':'PUNTO CPU'));snd(w===P?660:200,.3,'square',.07);parts(B.x,FL-10,'#fff',12,4)}
 function nextPt(){if(G.tutorial){if(G.ps>=2){finish();return}if(G.cs>=2){G.ps=G.cs=0;msg('TUTORIAL TE GANÓ ESTA RONDA. ¡VUELVE A INTENTARLO!');reset(C);updateTutHint();return}reset(G.last);updateTutHint();return}if(G.ps>=G.win||G.cs>=G.win)finish();else reset(G.last)}
 function finish(){if(G.tutorial){const reward=300;G.st='over';G.tutorial=false;S.tutorialDone=true;S.money+=reward;save();$('#eT').textContent='¡TUTORIAL SUPERADO!';$('#eT').style.color='#4ade80';$('#eS').textContent='Has desbloqueado las amistades y el juego online. +$'+reward+' monedas';$('#eR').style.display='none';$('#eM').textContent='CONTINUAR';updateGateUI();updateTutHint();show('end');return}G.st='over';const w=G.ps>G.cs,g=w&&!NET?40*(G.lv+1)+20:0;S.money+=g;save();$('#eT').textContent=w?'¡GANASTE!':'PERDISTE';$('#eT').style.color=w?'#4ade80':'#f87171';$('#eS').textContent=G.ps+' - '+G.cs+(w?'   +$'+g+' monedas':'   ¡Inténtalo otra vez!');$('#eR').style.display=NET&&NET.role==='guest'?'none':'';$('#eM').textContent='MENÚ';show('end')}
 /* ---------- jugadores ---------- */
 function go(p,t){p.a={type:t,t:0,h:0};if(t=='block'&&p.y>=FL)p.vy=-12;if(t=='dive'){p.dv=Math.sign(B.x-p.x)||p.d;if(p.y<FL)p.vy=2}snd(t=='dive'?180:300,.06)}
 function startHerobrine(p){if(G.st!=='serve'||G.srv!==p){if(p===P)msg('HEROBRINE SOLO SE USA CUANDO TE TOCA SACAR');return}G.st='cine';G.cine={type:'herobrine',t:0,p,released:false};p.a={type:'herobrine',t:0,h:1};p.scd=900;B.x=NX;B.y=120;B.vx=B.vy=0;B.pico=1;B.fx='H';G.sk=0;G.fl=0;snd(95,.55,'sawtooth',.09);msg('¡INVOCANDO A HEROBRINE!')}
-function sty(p){const s=p.sty;if(!s){if(p===P)msg('Compra y equipa un estilo en la Tienda');return}
-if(p.scd>0)return;if(s==='herobrine'){startHerobrine(p);return}if(G.st!='play')return;const own=(B.x-NX)*p.d<0,ok=own&&Math.abs(B.x-p.x)<(s=='pico'?300:150);
-if(s=='pico'){if(!ok||B.y>FL-30){if(p===P)msg('¡La bola está lejos!');return}G.st='cine';G.cine={type:'pico',t:0,p};p.a={type:'pico',t:0,h:0};B.vx=B.vy=0;B.pico=0;snd(90,.4,'sawtooth',.08)}
-else{if(!ok||p.y<FL||B.y<FL-190){if(p===P)msg('¡La bola está lejos!');return}go(p,s)}
-p.scd=540}
-function res(p){const a=p.a;if(a.h)return;const d=p.d,t=a.type,k=a.t,Hb={spike:[3,16,p.x+d*26,p.y-98,50],receive:[3,15,p.x+d*30,p.y-34,52],set:[3,13,p.x+d*6,p.y-104,48],block:[3,22,p.x+d*22,p.y-112,54],dive:[5,24,p.x+p.dv*36,p.y-16,48],serve:[9,12,p.x+d*22,p.y-78,400],lanza:[8,12,p.x+d*72,p.y-40,62],mazo:[10,13,p.x+d*52,p.y-52,64]}[t];
-if(!Hb||k<Hb[0]||k>Hb[1])return;if(!(G.st=='play'||G.st=='serve'&&t=='serve'||G.st=='cine'&&p!==G.cine.p))return;
-if(Math.hypot(B.x-Hb[2],B.y-Hb[3])>Hb[4]+R)return;
-a.h=1;const o=p===P?C:P,far=()=>{let tx;for(let n=0;n<6;n++){tx=NX+d*(50+Math.random()*300);if(Math.abs(tx-o.x)>110)break}return tx+(p===C&&!NET?(Math.random()-.5)*(130-22*G.lv):0)};
-B.fx='';B.pico=0;if(B.ls!=d){B.ls=d;B.n=0}B.n++;B.od=d;let col='#fff';
-if(t=='serve'){aim(far(),10);G.st='play'}
-else if(t=='spike'){aim(far(),11+Math.min(3,(FL-p.y)/50));G.hs=3;col='#fde047'}
-else if(t=='receive'){p.send?lob(NX+d*(100+Math.random()*250),13.5):lob(NX-d*(55+Math.random()*25),12.5)}
-else if(t=='set')lob(NX-d*58,14);
-else if(t=='dive'){lob(NX-d*110,12.5);msg(p===P?'¡SALVADA!':'¡CPU SALVA!');G.hs=4;col='#4ade80'}
-else if(t=='block'){B.vx=d*Math.max(6,Math.abs(B.vx)*.7);B.vy=Math.max(6,Math.abs(B.vy)*.7);G.hs=4;G.sk=8;col='#60a5fa'}
-else if(t=='lanza'){B.vx=d*7;B.vy=-22;B.fx='L';G.hs=6;G.sk=8;col='#7dd3fc'}
-else if(t=='mazo'){aim(NX+d*(60+Math.random()*190),16);B.fx='M';G.hs=7;G.sk=12;col='#facc15'}
-parts(B.x,B.y,col,12,4);snd(t=='spike'?420:330,.09)}
+function sty(p){
+ const s=p.sty;
+ if(!s){if(p===P)msg('Compra y equipa un estilo en la Tienda');return}
+ if(p.scd>0)return;
+ if(s==='herobrine'){startHerobrine(p);return}
+ if(G.st!=='play')return;
+ const own=(B.x-NX)*p.d<0,range=s==='pico'?300:ADVANCED_STYLES.has(s)?280:150;
+ const ok=own&&Math.abs(B.x-p.x)<range;
+ if(s==='pico'){
+  if(!ok||B.y>FL-30){if(p===P)msg('¡La bola está lejos!');return}
+  G.st='cine';G.cine={type:'pico',t:0,p};p.a={type:'pico',t:0,h:0};B.vx=B.vy=0;B.pico=0;snd(90,.4,'sawtooth',.08);p.scd=540;return;
+ }
+ if(s==='lanza'||s==='mazo'){
+  if(!ok||p.y<FL||B.y<FL-190){if(p===P)msg('¡La bola está lejos!');return}
+  go(p,s);p.scd=540;return;
+ }
+ if(ADVANCED_STYLES.has(s)){
+  if(!ok||B.y>FL-12){if(p===P)msg('Acércate a la pelota para usar '+ST[s].n);return}
+  p.a={type:s,t:0,h:0};p.scd=s==='zeus'||s==='void'?780:660;
+  parts(p.x,p.y-44,STYLE_COLOR[s],12,3);snd(s==='warden'?115:s==='zeus'?80:260,.12,s==='warden'?'sawtooth':'square',.07);
+ }
+}
+function launchStyle(p,t){
+ const d=p.d,o=p===P?C:P,tx=NX+d*(75+Math.random()*245);
+ if(B.ls!==d){B.ls=d;B.n=0}B.n++;B.od=d;B.pico=0;B.fx=STYLE_FX[t]||'';
+ switch(t){
+  case 'enderman':{
+   const old=p.x; p.x=Math.max(d>0?26:NX+28,Math.min(d>0?NX-28:W-26,B.x-d*42));
+   parts(old,p.y-28,'#bd72ff',18,5);parts(p.x,p.y-35,'#d8b4fe',22,5);
+   aim(tx,15);G.sk=9;break;
+  }
+  case 'blaze': aim(tx,14.5);B.vy-=2;parts(B.x,B.y,'#fb923c',22,6);G.fl=3;break;
+  case 'warden': B.vx=d*18.5;B.vy=-2.5;o.stun=Math.max(o.stun,24);G.sk=12;parts(B.x,B.y,'#5eead4',24,7);break;
+  case 'wither': aim(tx,13.5);parts(B.x,B.y,'#c4b5fd',20,5);parts(B.x-9,B.y-8,'#475569',8,3);break;
+  case 'diamond': aim(tx,11.5);B.vy-=3;parts(B.x,B.y,'#a5f3fc',26,5);G.fl=5;break;
+  case 'creeper': aim(tx,13.2);parts(B.x,B.y,'#86efac',25,6);G.sk=14;break;
+  case 'netherite': aim(tx,19);parts(B.x,B.y,'#d6c3b6',18,5);G.sk=8;break;
+  case 'slime': lob(tx,18);parts(B.x,B.y,'#a3e635',22,5);break;
+  case 'guardian': B.vx=d*17.5;B.vy=-1.4;parts(B.x,B.y,'#fdba74',18,4);G.fl=4;break;
+  case 'zeus': B.vx=d*16.5;B.vy=-6.5;parts(B.x,B.y,'#fef08a',28,7);G.sk=16;G.fl=10;snd(65,.3,'sawtooth',.12);break;
+  case 'void': B.x=NX+d*34;B.y=Math.max(CE+50,Math.min(FL-90,B.y));parts(B.x-d*35,B.y,'#7e22ce',22,5);G.sk=10;aim(tx,16.5);break;
+ }
+ G.hs=Math.max(G.hs, t==='warden'?8:5);
+ parts(B.x,B.y,STYLE_COLOR[t]||'#fff',16,5);
+ snd(t==='netherite'?520:t==='creeper'?125:t==='slime'?210:390,.13,t==='creeper'?'sawtooth':'square',.08);
+}
+function res(p){
+ const a=p.a;if(a.h)return;const d=p.d,t=a.type,k=a.t;
+ if(ADVANCED_STYLES.has(t)){
+  if(k<10)return;
+  a.h=1;launchStyle(p,t);return;
+ }
+ const Hb={spike:[3,16,p.x+d*26,p.y-98,50],receive:[3,15,p.x+d*30,p.y-34,52],set:[3,13,p.x+d*6,p.y-104,48],block:[3,22,p.x+d*22,p.y-112,54],dive:[5,24,p.x+p.dv*36,p.y-16,48],serve:[9,12,p.x+d*22,p.y-78,400],lanza:[8,12,p.x+d*72,p.y-40,62],mazo:[10,13,p.x+d*52,p.y-52,64]}[t];
+ if(!Hb||k<Hb[0]||k>Hb[1])return;
+ if(!(G.st==='play'||G.st==='serve'&&t==='serve'||G.st==='cine'&&p!==G.cine.p))return;
+ if(Math.hypot(B.x-Hb[2],B.y-Hb[3])>Hb[4]+R)return;
+ a.h=1;const o=p===P?C:P,far=()=>{let tx;for(let n=0;n<6;n++){tx=NX+d*(50+Math.random()*300);if(Math.abs(tx-o.x)>110)break}return tx+(p===C&&!NET?(Math.random()-.5)*(130-22*G.lv):0)};
+ B.fx='';B.pico=0;if(B.ls!==d){B.ls=d;B.n=0}B.n++;B.od=d;let col='#fff';
+ if(t==='serve'){aim(far(),10);G.st='play'}
+ else if(t==='spike'){aim(far(),11+Math.min(3,(FL-p.y)/50));G.hs=3;col='#fde047'}
+ else if(t==='receive'){p.send?lob(NX+d*(100+Math.random()*250),13.5):lob(NX-d*(55+Math.random()*25),12.5)}
+ else if(t==='set')lob(NX-d*58,14);
+ else if(t==='dive'){lob(NX-d*110,12.5);msg(p===P?'¡SALVADA!':'¡CPU SALVA!');G.hs=4;col='#4ade80'}
+ else if(t==='block'){B.vx=d*Math.max(6,Math.abs(B.vx)*.7);B.vy=Math.max(6,Math.abs(B.vy)*.7);G.hs=4;G.sk=8;col='#60a5fa'}
+ else if(t==='lanza'){B.vx=d*7;B.vy=-22;B.fx='L';G.hs=6;G.sk=8;col='#7dd3fc'}
+ else if(t==='mazo'){aim(NX+d*(60+Math.random()*190),16);B.fx='M';G.hs=7;G.sk=12;col='#facc15'}
+ parts(B.x,B.y,col,12,4);snd(t==='spike'?420:330,.09);
+}
 function upd(p,i){if(G.st=='cine'&&G.cine.p===p)return;if(G.st=='point'||G.st=='over')i={};if(p.stun>0){p.stun--;i={}}if(p.scd>0)p.scd--;const gr=p.y>=FL;
 if(p.a){p.a.t++;res(p);if(p.a.t>DUR[p.a.type]){if(p.a.type=='dive'&&!p.a.h)p.stun=45;p.a=null}}
 if(!p.a&&!p.stun&&G.st!='point'&&G.st!='over'){const pl=G.st=='play'||G.st=='cine';
 if(i.style)sty(p);else if(i.save&&pl)go(p,'dive');else if(i.block&&pl)go(p,'block');else if(i.set&&pl)go(p,'set');else if(i.hit){if(G.st=='serve'){if(G.srv===p)go(p,'serve')}else if(pl)go(p,gr?'receive':'spike')}}
-if(p.a&&p.a.type=='dive')p.vx=p.dv*8.5;else if(p.stun||G.st=='serve'||G.st=='point'||G.st=='cine')p.vx*=.6;else p.vx=((i.right?1:0)-(i.left?1:0))*p.sp;
+if(p.a&&p.a.type==='dive')p.vx=p.dv*8.5;else if(p.a&&ADVANCED_STYLES.has(p.a.type))p.vx*=.45;else if(p.stun||G.st==='serve'||G.st==='point'||G.st==='cine')p.vx*=.6;else p.vx=((i.right?1:0)-(i.left?1:0))*p.sp;
 if(i.jump&&gr&&!p.a&&!p.stun&&G.st=='play')p.vy=-13.2;
 p.x+=p.vx;if(p.y<FL||p.vy<0)p.vy+=.62;p.y+=p.vy;if(p.y>=FL){p.y=FL;p.vy=0}
 p.x=Math.max(p.d>0?26:NX+28,Math.min(p.d>0?NX-28:W-26,p.x))}
@@ -225,7 +330,7 @@ else if(og&&dy<100&&Math.abs(dx)<44&&b.vy>-2){c.send=n>=2||(L<=2&&Math.random()<
 else if(og&&n==1&&dy>95&&dy<175&&Math.abs(dx)<40)i.set=1;
 else if(og&&dy>110&&dy<230&&Math.abs(dx)<60&&b.vy>0&&(n>=2||(L>=3&&n>=1)||(L>=2&&Math.random()<.02)))i.jump=1;
 else if(!og&&Math.abs(dx)<50&&Math.abs(b.y-(c.y-98))<45)i.hit=1;
-if(c.scd<=0&&L>=3&&G.st=='play'&&Math.random()<.004*L&&b.x>NX&&Math.abs(dx)<220){c.sty=['pico','lanza','mazo'][Math.random()*3|0];i.style=1}return i}
+if(c.scd<=0&&L>=3&&G.st=='play'&&Math.random()<.004*L&&b.x>NX&&Math.abs(dx)<220){c.sty=['pico','lanza','mazo',...Array.from(ADVANCED_STYLES)][Math.random()*(3+ADVANCED_STYLES.size)|0];i.style=1}return i}
 /* ---------- entrada ---------- */
 const K={h:{},p:{}};let rb=null;const actOf=c=>{for(const a in S.binds)if(S.binds[a].includes(c))return a};
 addEventListener('keydown',e=>{if(rb){e.preventDefault();if(e.code!='Escape'){S.binds[rb][0]=e.code;save()}rb=null;keysUI();return}const a=actOf(e.code);if(a&&G.on){e.preventDefault();if(!K.h[a])K.p[a]=1;K.h[a]=1}if(e.code=='Escape'&&G.on)toMenu()});
@@ -278,6 +383,20 @@ else if(an=='pico'){tl='pico';la=2.4;ra=k<24?3.5:k<42?Math.max(.7,3.5-(k-24)*.16
 else if(an=='lanza'){tl='lanza';ra=1.5;la=1.2;ll=.7;rl=-.5;rot=.2}
 else if(an=='mazo'){tl='mazo';la=2.5;ra=k<10?3.4:Math.max(.6,3.4-(k-10)*.5);ll=.5;rl=-.3;rot=k>12?.2:-.1}
 else if(an=='herobrine'){la=3.05;ra=3.05;ll=.1;rl=-.1;dy=-4}
+else if(ADVANCED_STYLES.has(an)){
+ const wind=k<10;
+ if(an==='enderman'){la=wind?2.8:1.7;ra=wind?3.3:.7;rot=wind?-.12:.16;dy=wind?-3:Math.sin(k*.4)*-5}
+ else if(an==='blaze'){la=2.8;ra=wind?3.3:1.1;dy=-Math.abs(Math.sin(k*.28))*5}
+ else if(an==='warden'){la=ra=wind?2.8:1.9;rot=.05;dy=-Math.abs(Math.sin(k*.22))*3}
+ else if(an==='wither'){la=wind?3.0:1.2;ra=wind?3.0:1.2;rot=wind?-.08:.08}
+ else if(an==='diamond'){la=ra=wind?2.7:1.1;dy=-2}
+ else if(an==='creeper'){la=2.4;ra=wind?3.4:.5;rot=wind?-.1:.12}
+ else if(an==='netherite'){la=wind?3.1:1.1;ra=wind?3.2:.6;rot=wind?.08:-.2}
+ else if(an==='slime'){la=ra=2.4;dy=-Math.abs(Math.sin(k*.35))*11;rot=Math.sin(k*.3)*.1}
+ else if(an==='guardian'){la=ra=2.2;rot=.04;dy=-2}
+ else if(an==='zeus'){la=3.3;ra=wind?3.5:.5;dy=-Math.abs(Math.sin(k*.2))*7}
+ else if(an==='void'){la=2.9;ra=3.1;rot=Math.sin(k*.22)*.14;dy=-Math.abs(Math.sin(k*.24))*6}
+}
 const sk='#f1c58f',sk2='#d9a870',j=p.c[0];
 x.save();x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.ellipse(p.x,FL+6,18+(FL-p.y)*.05,5,0,0,7);x.fill();
 x.translate(p.x,p.y+dy);x.scale(fl,1);if(rot){x.translate(0,-24);x.rotate(rot);x.translate(0,24)}
@@ -285,24 +404,126 @@ x.lineWidth=2;x.strokeStyle='#111';
 const arm=[[10,j],[16,sk]],leg=[[11,j],[8,sk],[5,'#fff']];
 x.save();x.translate(0,-50);limb(la,9,[[10,p.c[1]],[16,sk2]]);x.restore();
 x.save();x.translate(-1,-24);limb(ll,10,[[11,p.c[1]],[8,sk2],[5,'#ddd']]);x.restore();
-x.fillStyle=j;x.fillRect(-10,-50,20,26);x.strokeRect(-10,-50,20,26);x.fillStyle=p.c[1];x.fillRect(-10,-26,20,5);x.fillStyle=p===P?'#fff':'#111';x.font='8px "Press Start 2P",monospace';x.textAlign='center';x.fillText(p.num,0,-33);
+x.fillStyle=j;x.fillRect(-11,-50,22,26);x.strokeRect(-11,-50,22,26);x.fillStyle=p.c[1];x.fillRect(-11,-26,22,5);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(-8,-48,4,18);x.fillStyle='#111827';x.fillRect(-11,-30,22,3);x.fillStyle=p===P?'#fff':'#111';x.font='8px "Press Start 2P",monospace';x.textAlign='center';x.fillText(p.num,0,-33);
 x.fillStyle=sk;x.fillRect(-10,-72,20,22);x.strokeRect(-10,-72,20,22);x.fillStyle=sk2;x.fillRect(-10,-56,20,6);
+// Rasgos cúbicos estilo Minecraft: cabello, ojos cuadrados y mirada hacia la cancha.
+x.fillStyle=p===P?'#302016':'#563a24';x.fillRect(-11,-74,22,6);x.fillRect(p.d>0?-11:6,-69,5,13);
+x.fillStyle='#fff';x.fillRect(-6,-64,5,4);x.fillRect(2,-64,5,4);x.fillStyle='#1e293b';x.fillRect(p.d>0?-2:0,-63,3,3);x.fillRect(p.d>0?6:3,-63,3,3);
+x.fillStyle='#8b5e45';x.fillRect(-2,-55,4,2);
 x.save();x.translate(1,-24);limb(rl,10,leg);x.restore();
 x.save();x.translate(0,-50);x.rotate(-ra);for(const[l,c]of arm){}let yy=0;for(const[l,c]of arm){x.fillStyle=c;x.fillRect(-4.5,yy,9,l);x.strokeRect(-4.5,yy,9,l);yy+=l}if(tl)tool(tl,k);x.restore();
+// Botas de cuero, suelas cuadradas y detalles de armadura.
+x.fillStyle='#263244';x.fillRect(-12,-5,11,6);x.fillRect(2,-5,11,6);x.fillStyle='#94a3b8';x.fillRect(-12,-1,11,2);x.fillRect(2,-1,11,2);
+drawStyleSkin(p,an);
 x.restore();
 if(p===P||an!='x'){x.font='8px "Press Start 2P",monospace';x.textAlign='center';x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=3;const nm=NET?(p===P?(G.ln||'Anfitrión'):(G.rn||'Rival')):(p===P?(S.name||'Tú'):(G.tutorial?'TUTORIAL':'CPU '+LV[G.lv]));if(G.on){x.strokeText(nm,p.x,p.y-84+Math.min(0,dy));x.fillText(nm,p.x,p.y-84+Math.min(0,dy))}}
 if(p.stun>0){x.fillStyle='#fde047';for(let q=0;q<3;q++)x.fillRect(p.x+Math.cos(G.f*.15+q*2.1)*16-2,p.y-84+Math.sin(G.f*.15+q*2.1)*4,5,5)}}
+function drawStyleSkin(p,an){
+ const k=p.sty;if(!k)return;const pulse=Math.sin(G.f*.16)*2;
+ x.save();
+ // Cada estilo recibe accesorios geométricos, como equipo y mobs de Minecraft.
+ if(k==='enderman'){x.fillStyle='rgba(168,85,247,.18)';x.fillRect(-16,-82,32,72);x.fillStyle='#20152d';x.fillRect(-11,-76,22,8);x.fillStyle='#e879f9';x.fillRect(-7,-65,4,3);x.fillRect(3,-65,4,3);for(let i=0;i<3;i++){x.fillStyle='#d8b4fe';x.fillRect(-18+i*18,-88-pulse,3,5)}}
+ else if(k==='blaze'){x.fillStyle='#f59e0b';x.fillRect(-13,-79,26,5);for(let i=0;i<5;i++){const xx=-14+i*7;x.fillStyle=i%2?'#fbbf24':'#fb923c';x.fillRect(xx,-88-(i%2)*4-pulse,4,13);x.fillStyle='#fff7ae';x.fillRect(xx+1,-87-(i%2)*4-pulse,2,5)}}
+ else if(k==='warden'){x.fillStyle='#164e63';x.fillRect(-15,-79,30,8);x.fillStyle='#0f766e';x.fillRect(-18,-84,7,15);x.fillRect(11,-84,7,15);x.fillStyle='#5eead4';x.fillRect(-6,-64,4,3);x.fillRect(3,-64,4,3);x.fillStyle='#22d3ee';x.fillRect(-7,-48,14,3)}
+ else if(k==='wither'){x.fillStyle='#292638';x.fillRect(-13,-80,26,8);x.fillStyle='#b7b3c7';x.fillRect(-9,-76,18,10);x.fillStyle='#111827';x.fillRect(-6,-72,3,3);x.fillRect(3,-72,3,3);x.fillRect(-2,-68,4,3);x.fillStyle='#6b7280';x.fillRect(-16,-48,32,8)}
+ else if(k==='diamond'){x.fillStyle='#0e7490';x.fillRect(-14,-51,28,27);x.fillStyle='#67e8f9';x.fillRect(-11,-48,22,20);x.fillStyle='#cffafe';x.fillRect(-5,-46,4,8);x.fillRect(3,-46,4,8);x.fillStyle='#0891b2';x.fillRect(-16,-53,5,13);x.fillRect(11,-53,5,13);x.fillStyle='#a5f3fc';x.fillRect(-12,-77,24,4)}
+ else if(k==='creeper'){x.fillStyle='#4d7c0f';x.fillRect(-12,-78,24,13);x.fillStyle='#14532d';x.fillRect(-7,-72,4,4);x.fillRect(3,-72,4,4);x.fillRect(-4,-66,8,5);x.fillStyle='#86efac';x.fillRect(-13,-49,26,24);x.fillStyle='#166534';x.fillRect(-9,-45,4,14);x.fillRect(5,-45,4,14)}
+ else if(k==='netherite'){x.fillStyle='#3f3f46';x.fillRect(-13,-80,26,14);x.fillRect(-16,-74,5,13);x.fillRect(11,-74,5,13);x.fillStyle='#c4b5a5';x.fillRect(-7,-70,4,3);x.fillRect(3,-70,4,3);x.fillStyle='#78716c';x.fillRect(-14,-51,28,25);x.fillStyle='#d6d3d1';x.fillRect(-3,-47,6,16)}
+ else if(k==='slime'){x.fillStyle='rgba(134,239,98,.24)';x.fillRect(-17,-82,34,60);x.strokeStyle='#bef264';x.lineWidth=3;x.strokeRect(-15,-80,30,58);x.fillStyle='#166534';x.fillRect(-6,-64,4,4);x.fillRect(3,-64,4,4);x.fillStyle='#d9f99d';x.fillRect(-8,-76,7,5)}
+ else if(k==='guardian'){x.fillStyle='#c2410c';x.fillRect(-13,-79,26,8);x.fillStyle='#fb923c';for(let i=0;i<5;i++){x.fillRect(-17+i*8,-83-(i%2)*4,4,10)}x.fillStyle='#fed7aa';x.fillRect(-6,-65,4,4);x.fillRect(3,-65,4,4);x.fillStyle='#7c2d12';x.fillRect(-13,-49,26,6)}
+ else if(k==='zeus'){x.fillStyle='#a16207';x.fillRect(-12,-80,24,6);x.fillStyle='#fde047';for(let i=0;i<5;i++)x.fillRect(-12+i*6,-85-(i%2)*3,3,7);x.strokeStyle='#fef08a';x.lineWidth=2;x.beginPath();x.moveTo(-15,-57);x.lineTo(-7,-51);x.lineTo(-11,-44);x.lineTo(-2,-39);x.stroke();x.fillStyle='#fef3c7';x.fillRect(-6,-65,4,3);x.fillRect(3,-65,4,3)}
+ else if(k==='void'){x.fillStyle='rgba(88,28,135,.35)';x.fillRect(-18,-84,36,65);x.strokeStyle='#c084fc';x.lineWidth=2;x.strokeRect(-15,-82,30,60);x.fillStyle='#e9d5ff';x.fillRect(-6,-65,4,4);x.fillRect(3,-65,4,4);for(let i=0;i<4;i++){x.fillStyle='#a855f7';x.fillRect(Math.sin(G.f*.1+i)*18,-50+i*7,3,3)}}
+ x.restore();
+}
+function drawStyleAttackEffects(){
+ for(const p of [P,C]){
+  const a=p.a;if(!a||!ADVANCED_STYLES.has(a.type)||a.t>24)continue;
+  const t=a.t,fade=Math.max(.12,1-t/28),d=p.d,cx=p.x,cy=p.y-50;
+  x.save();x.globalAlpha=fade;x.lineCap='square';x.lineJoin='miter';
+  if(a.type==='warden'){
+   x.strokeStyle='#5eead4';x.lineWidth=4;for(let q=0;q<3;q++){const rr=8+t*2+q*8;x.beginPath();x.arc(cx+d*(18+t),cy,rr,-.8,.8);x.stroke()}
+  }else if(a.type==='guardian'){
+   x.strokeStyle='#fdba74';x.shadowColor='#fb923c';x.shadowBlur=12;x.lineWidth=6;x.beginPath();x.moveTo(cx+d*15,cy);x.lineTo(B.x,B.y);x.stroke();x.shadowBlur=0;x.lineWidth=2;x.strokeStyle='#fff7ed';x.stroke()
+  }else if(a.type==='zeus'){
+   if(t>=7){x.strokeStyle='#fef08a';x.shadowColor='#fde047';x.shadowBlur=16;x.lineWidth=5;x.beginPath();x.moveTo(cx+d*12,cy-18);let px=cx+d*12,py=cy-18;for(let q=1;q<=6;q++){px+=(B.x-(cx+d*12))/6+(q%2?d*9:-d*7);py+=(B.y-(cy-18))/6;x.lineTo(px,py)}x.stroke();x.shadowBlur=0}
+  }else if(a.type==='enderman'){
+   x.strokeStyle='#d8b4fe';x.lineWidth=3;x.beginPath();x.ellipse(cx-d*24,cy,9,22,0,0,Math.PI*2);x.stroke();x.beginPath();x.ellipse(B.x,B.y,22,14,0,0,Math.PI*2);x.stroke()
+  }else if(a.type==='blaze'){
+   x.fillStyle='#fb923c';for(let q=0;q<7;q++){const px=cx+d*(10+q*5),py=cy-8-Math.abs(Math.sin(t*.6+q))*18;x.fillRect(px,py,4+(q%2)*2,5)}
+  }else if(a.type==='wither'){
+   x.fillStyle='#a8a29e';for(let q=0;q<3;q++){const an=t*.16+q*2.094;x.fillRect(cx+Math.cos(an)*26-4,cy-16+Math.sin(an)*16-4,8,8);x.fillStyle='#111827';x.fillRect(cx+Math.cos(an)*26-2,cy-16+Math.sin(an)*16-2,2,2);x.fillStyle='#a8a29e'}
+  }else if(a.type==='diamond'){
+   x.fillStyle='#a5f3fc';for(let q=0;q<6;q++){const px=B.x+(q-3)*8,py=B.y+Math.sin(t*.3+q)*18;x.fillRect(px,py,4,8);x.fillRect(px-2,py+3,8,3)}
+  }else if(a.type==='creeper'){
+   x.strokeStyle='#86efac';x.lineWidth=3;x.strokeRect(B.x-22,B.y-22,44,44);x.strokeRect(B.x-30,B.y-30,60,60)
+  }else if(a.type==='netherite'){
+   x.strokeStyle='#d6d3d1';x.lineWidth=5;x.beginPath();x.moveTo(cx+d*8,cy-8);x.lineTo(cx+d*(28+t*2),cy-28-t);x.stroke();x.fillStyle='#a8a29e';x.fillRect(cx+d*(26+t*2)-3,cy-32-t,6,6)
+  }else if(a.type==='slime'){
+   x.strokeStyle='#bef264';x.lineWidth=3;x.beginPath();x.ellipse(cx,FL-4,18+t,5+t*.25,0,0,Math.PI*2);x.stroke()
+  }else if(a.type==='void'){
+   x.strokeStyle='#c084fc';x.lineWidth=3;for(let q=0;q<2;q++){x.beginPath();x.ellipse(cx+d*(12+q*5),cy,10+t*.7+q*6,26+t*.45,0,0,Math.PI*2);x.stroke()}
+  }
+  x.restore();
+ }
+}
 function drawHardcoreHeart(){if(!G.heart||G.heart.t<=0)return;const target=G.heart.side==='P'?P:C;const yy=target.y-126-Math.sin(G.f*.18)*4;x.save();x.globalAlpha=Math.min(1,G.heart.t/18);if(HEART_IMG.complete&&HEART_IMG.naturalWidth)x.drawImage(HEART_IMG,target.x-20,yy-20,40,40);else{x.fillStyle='#111';x.fillRect(target.x-12,yy-8,24,18);x.fillStyle='#ef2222';x.fillRect(target.x-8,yy-5,16,13)}x.restore()}
 function dball(){const b=B;if(G.st=='serve'&&0)return;
-for(const t of TR){x.globalAlpha=t.l/20;x.fillStyle={L:'#38bdf8',l:'#38bdf8',M:'#facc15',P:'#a855f7',H:'#fff2a6'}[t.c];x.beginPath();x.arc(t.x,t.y,R*(t.l/14),0,7);x.fill()}x.globalAlpha=1;
+for(const t of TR){x.globalAlpha=t.l/20;x.fillStyle=({L:'#38bdf8',l:'#38bdf8',M:'#facc15',P:'#a855f7',H:'#fff2a6',E:'#d8b4fe',B:'#fb923c',W:'#5eead4',I:'#64748b',D:'#a5f3fc',C:'#86efac',N:'#d6c3b6',S:'#a3e635',G:'#fdba74',Z:'#fef08a',V:'#c084fc'})[t.c]||'#fff';x.fillRect(t.x-3,t.y-3,6,6)}x.globalAlpha=1;
 x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(b.x,FL+6,R*Math.max(.4,1-(FL-b.y)/500),4,0,0,7);x.fill();
-x.save();x.translate(b.x,b.y);x.rotate(b.rot);x.beginPath();x.arc(0,0,R,0,7);x.fillStyle='#fff';x.fill();x.save();x.clip();x.fillStyle='#2563eb';x.fillRect(-R,-4,R*2,5);x.fillStyle='#60a5fa';x.fillRect(-4,-R,5,R*2);x.restore();x.lineWidth=2.5;x.strokeStyle='#0b1b5c';x.beginPath();x.arc(0,0,R,0,7);x.stroke();x.restore();
+x.save();x.translate(b.x,b.y);x.rotate(b.rot);x.beginPath();x.arc(0,0,R,0,7);x.fillStyle='#fff';x.fill();x.save();x.clip();x.fillStyle='#2563eb';x.fillRect(-R,-4,R*2,5);x.fillStyle='#60a5fa';x.fillRect(-4,-R,5,R*2);x.restore();x.lineWidth=2.5;x.strokeStyle='#0b1b5c';x.beginPath();x.arc(0,0,R,0,7);x.stroke();
+ const fx=B.fx,fc=({E:'#c084fc',B:'#fb923c',W:'#5eead4',I:'#94a3b8',D:'#a5f3fc',C:'#86efac',N:'#d6c3b6',S:'#a3e635',G:'#fdba74',Z:'#fef08a',V:'#c084fc'})[fx];
+ if(fc){x.strokeStyle=fc;x.fillStyle=fc;x.lineWidth=3;
+  if(fx==='Z'||fx==='G'){x.beginPath();x.moveTo(-8,-22);x.lineTo(2,-10);x.lineTo(-3,-3);x.lineTo(10,10);x.stroke()}
+  else if(fx==='V'){x.globalAlpha=.65;x.beginPath();x.ellipse(-10,0,15,22,0,0,Math.PI*2);x.stroke();x.beginPath();x.ellipse(-10,0,9,17,0,0,Math.PI*2);x.stroke();x.globalAlpha=1}
+  else if(fx==='I'){for(let q=0;q<3;q++){x.fillRect(-18+q*15,-23-(q%2)*5,8,8);x.fillStyle='#111827';x.fillRect(-16+q*15,-21-(q%2)*5,2,2);x.fillStyle=fc}}
+  else if(fx==='C'){x.strokeRect(-19,-19,38,38);x.fillRect(-3,-27,6,5)}
+  else{x.fillRect(-17,-17,5,5);x.fillRect(12,10,4,4);x.fillRect(-11,15,4,4)}
+ }
+ x.restore();
 if(G.danger&&(G.f>>3)%2){x.font='12px "Press Start 2P",monospace';x.fillStyle='#f87171';x.textAlign='center';x.fillText(S.binds.save[0].replace('Key','')+'!',b.x,b.y-26)}}
-function dnet(){x.fillStyle='#1d4ed8';x.fillRect(NX-6,NT-20,12,22);x.fillRect(NX-6,FL-12,12,24);x.fillStyle='#fff';x.fillRect(NX-5,NT,10,5);x.fillStyle='#232a3b';x.fillRect(NX-4,NT+5,8,FL-NT-17);x.fillStyle='#4b566e';for(let y=NT+8;y<FL-12;y+=7)x.fillRect(NX-4,y,8,2)}
+function drawAudienceMob(cx,cy,type,row,col){
+ const bob=Math.sin(G.f*.055+row*.8+col*.37)*1.3,cheer=((G.f+row*19+col*7)%190)<18,yy=cy+bob;
+ x.save();x.translate(cx,yy);x.lineWidth=1;
+ // asiento / sombra
+ x.fillStyle='rgba(0,0,0,.34)';x.fillRect(-10,17,20,3);
+ if(type===0){ // Zombie
+  x.fillStyle='#166534';x.fillRect(-8,-8,16,11);x.fillStyle='#65a30d';x.fillRect(-7,-17,14,11);x.fillStyle='#d1fae5';x.fillRect(-5,-13,3,3);x.fillRect(2,-13,3,3);x.fillStyle='#1e3a8a';x.fillRect(-7,3,14,9);
+ }else if(type===1){ // Creeper
+  x.fillStyle='#3f7d25';x.fillRect(-8,-17,16,15);x.fillStyle='#86efac';x.fillRect(-6,-15,12,10);x.fillStyle='#14532d';x.fillRect(-4,-12,3,3);x.fillRect(2,-12,3,3);x.fillRect(-3,-7,6,4);x.fillStyle='#4d7c0f';x.fillRect(-7,-1,14,13);
+ }else if(type===2){ // Skeleton
+  x.fillStyle='#e5e7eb';x.fillRect(-7,-17,14,14);x.fillStyle='#374151';x.fillRect(-5,-12,3,4);x.fillRect(2,-12,3,4);x.fillRect(-3,-6,6,2);x.fillStyle='#f1f5f9';x.fillRect(-7,-2,14,13);x.fillStyle='#64748b';x.fillRect(-5,1,10,2);x.fillRect(-5,6,10,2);
+ }else if(type===3){ // Villager
+  x.fillStyle='#b77949';x.fillRect(-8,-17,16,15);x.fillStyle='#e7b98c';x.fillRect(-7,-16,14,13);x.fillStyle='#5b3828';x.fillRect(-5,-12,3,2);x.fillRect(2,-12,3,2);x.fillStyle='#9a6840';x.fillRect(-3,-10,6,5);x.fillStyle='#78502e';x.fillRect(-8,-1,16,13);
+ }else{ // Enderman
+  x.fillStyle='#111827';x.fillRect(-7,-19,14,18);x.fillStyle='#d946ef';x.fillRect(-5,-12,3,2);x.fillRect(2,-12,3,2);x.fillStyle='#272044';x.fillRect(-7,-1,14,13);
+ }
+ // Brazos levantados en pequeños momentos de celebración.
+ x.fillStyle=type===0?'#4d7c0f':type===1?'#65a30d':type===2?'#d1d5db':type===3?'#b77949':'#111827';
+ const armY=cheer?-13:-1;x.fillRect(-12,armY,4,13);x.fillRect(8,armY,4,13);
+ if(cheer){x.fillRect(-13,-17,5,5);x.fillRect(8,-17,5,5)}
+ x.restore();
+}
+function drawAudience(){
+ for(let r=0;r<5;r++){
+  const y=151+r*32;
+  for(let i=0;i<25;i++){
+   const px=10+i*36+(r%2?12:0);if(px>385&&px<515)continue;
+   const type=(i+r*2)%5;drawAudienceMob(px,y,type,r,i);
+  }
+ }
+ // Pequeñas banderas cuadradas entre las gradas.
+ for(let i=0;i<8;i++){const px=22+i*122;x.fillStyle=i%2?'#16a34a':'#7c3aed';x.fillRect(px,118,8,12);x.fillStyle='#fef3c7';x.fillRect(px+2,120,4,4)}
+}
+function dnet(){
+ x.fillStyle='#1e3a8a';x.fillRect(NX-8,NT-22,16,24);x.fillRect(NX-8,FL-12,16,24);
+ x.fillStyle='#60a5fa';x.fillRect(NX-6,NT-20,12,18);x.fillStyle='#fff';x.fillRect(NX-7,NT-3,14,5);x.fillStyle='#334155';x.fillRect(NX-5,NT+2,10,FL-NT-14);
+ x.fillStyle='#94a3b8';for(let y=NT+5;y<FL-12;y+=7)x.fillRect(NX-5,y,10,2);for(let xx=NX-4;xx<=NX+4;xx+=4)x.fillRect(xx,NT+4,1,FL-NT-16);
+ x.fillStyle='#f8fafc';x.fillRect(NX-10,NT-24,20,4);x.fillStyle='#1d4ed8';x.fillRect(NX-9,FL-13,18,4);
+}
 function hud(){x.font='12px "Press Start 2P",monospace';x.textBaseline='alphabetic';const box=(bx,c,t)=>{x.fillStyle='rgba(0,0,0,.6)';x.fillRect(bx,58,196,34);x.fillStyle=c;x.fillRect(bx,58,6,34);x.fillStyle='#fff';x.textAlign='left';x.fillText(t,bx+16,80)};
 box(14,'#3b82f6',(G.ln||S.name||'Tú').slice(0,12));box(W-210,'#ef4444',G.tutorial?'TUTORIAL':(G.rn||'CPU '+LV[G.lv]));x.fillStyle='rgba(0,0,0,.7)';x.fillRect(NX-62,54,124,44);x.fillStyle='#fde047';x.font='22px "Press Start 2P",monospace';x.textAlign='center';x.fillText(G.ps+' - '+G.cs,NX,86);
 x.font='10px "Press Start 2P",monospace';x.fillStyle='#4ade80';x.textAlign='right';x.fillText('$'+S.money,W-12,26);
-x.textAlign='left';const s=S.sty?ST[S.sty]:null;x.fillStyle=s?s.c:'#aaa';x.fillText(s?s.n.toUpperCase():'SIN ESTILO',12,26);if(s){const localPlayer=!NET?P:NET.role==='host'?P:NET.role==='guest'?C:P,cd=localPlayer.scd||0,cdMax=S.sty==='herobrine'?900:540;x.fillStyle='#000';x.fillRect(12,32,100,6);x.fillStyle=cd>0?'#888':s.c;x.fillRect(12,32,100*(1-Math.max(0,cd)/cdMax),6)}
+x.textAlign='left';const s=S.sty?ST[S.sty]:null;x.fillStyle=s?s.c:'#aaa';x.fillText(s?s.n.toUpperCase():'SIN ESTILO',12,26);if(s){const localPlayer=!NET?P:NET.role==='host'?P:NET.role==='guest'?C:P,cd=localPlayer.scd||0,cdMax=S.sty==='herobrine'?900:(S.sty==='zeus'||S.sty==='void'?780:(ADVANCED_STYLES.has(S.sty)?660:540));x.fillStyle='#000';x.fillRect(12,32,100,6);x.fillStyle=cd>0?'#888':s.c;x.fillRect(12,32,100*(1-Math.max(0,cd)/cdMax),6)}
 if(G.mt>0){x.globalAlpha=Math.min(1,G.mt/20);x.font='18px "Press Start 2P",monospace';x.textAlign='center';x.fillStyle='#000';x.fillText(G.msg,NX+2,142);x.fillStyle='#fff';x.fillText(G.msg,NX,140);x.globalAlpha=1}
 const localServer=!NET?P:NET.role==='host'?P:NET.role==='guest'?C:null;if(G.st==='serve'&&localServer&&G.srv===localServer){const heroServe=localServer.sty==='herobrine',mobile=document.body.classList.contains('tcon'),help=mobile?(heroServe?'TOCA ESTILO PARA INVOCAR':'TOCA GOLPE PARA SACAR'):'PULSA '+keyLabel(heroServe?S.binds.style[0]:S.binds.hit[0])+(heroServe?' PARA INVOCAR':' PARA SACAR');x.font='10px "Press Start 2P",monospace';x.textAlign='center';x.fillStyle='#fff';x.fillText(help,NX,128)}}
 function drawHerobrineBG(){if(HEROBG_IMG.complete&&HEROBG_IMG.naturalWidth)x.drawImage(HEROBG_IMG,0,0,W,H);else{x.fillStyle='#070b19';x.fillRect(0,0,W,H)}x.fillStyle='rgba(4,7,22,.48)';x.fillRect(0,0,W,H);const glow=x.createRadialGradient(NX,300,20,NX,300,320);glow.addColorStop(0,'rgba(255,125,20,.30)');glow.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=glow;x.fillRect(0,0,W,H);x.fillStyle='rgba(8,8,18,.55)';for(let i=0;i<7;i++){const bx=i*150-30;x.fillRect(bx,120+(i%3)*30,36,260);x.fillRect(bx-18,120+(i%3)*30,72,16)}x.font='17px "Press Start 2P",monospace';x.textAlign='center';x.fillStyle='#fef3c7';x.fillText('INVOCACIÓN DE HEROBRINE',W/2,34)}
@@ -310,7 +531,7 @@ function drawHerobrineLightning(c){if(c.t<40||c.t>58)return;const bx=B.x,by=B.y;
 function draw(){const c=G.cine;const isHero=!!(c&&c.type==='herobrine');x.save();let z=1,fx=W/2,fy=H/2,e=0;
 if(G.st=='cine'&&c&&!isHero){e=Math.min(1,c.t/20)*(c.t>62?(70-c.t)/8:1);z=1+.4*e;fx=W/2*(1-e)+c.p.x*e;fy=H/2*(1-e)+(c.p.y-60)*e;fx=Math.max(W/2/z,Math.min(W-W/2/z,fx));fy=Math.max(H/2/z,Math.min(H-H/2/z,fy))}
 x.translate(W/2,H/2);x.scale(z,z);x.translate(-fx,-fy);if(G.sk>0)x.translate((Math.random()-.5)*G.sk,(Math.random()-.5)*G.sk);
-if(isHero){drawHerobrineBG();const a=[P,C].sort((q,r)=>q.y-r.y);a.forEach(dp);dball();drawHerobrineLightning(c)}else{const g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,'#0e8bff');g.addColorStop(1,'#7cc7ff');x.fillStyle=g;x.fillRect(-20,-20,W+40,H+40);x.fillStyle='rgba(255,255,255,.92)';for(const[cx,cy,s,v]of CL){const px=((cx+G.f*v)%(W+240))-120;x.fillRect(px,cy,70*s,16*s);x.fillRect(px+14*s,cy-12*s,44*s,14*s);x.fillRect(px+40*s,cy+10*s,56*s,14*s)}x.drawImage(SB,0,0);dnet();const a=[P,C].sort((q,r)=>q.y-r.y);a.forEach(dp);dball();drawHardcoreHeart()}
+if(isHero){drawHerobrineBG();const a=[P,C].sort((q,r)=>q.y-r.y);a.forEach(dp);dball();drawHerobrineLightning(c)}else{const g=x.createLinearGradient(0,0,0,300);g.addColorStop(0,'#0e8bff');g.addColorStop(1,'#7cc7ff');x.fillStyle=g;x.fillRect(-20,-20,W+40,H+40);x.fillStyle='rgba(255,255,255,.92)';for(const[cx,cy,s,v]of CL){const px=((cx+G.f*v)%(W+240))-120;x.fillRect(px,cy,70*s,16*s);x.fillRect(px+14*s,cy-12*s,44*s,14*s);x.fillRect(px+40*s,cy+10*s,56*s,14*s)}x.drawImage(SB,0,0);drawAudience();dnet();const a=[P,C].sort((q,r)=>q.y-r.y);a.forEach(dp);drawStyleAttackEffects();dball();drawHardcoreHeart()}
 for(const f of FX){x.globalAlpha=Math.min(1,f.l/15);x.fillStyle=f.c;x.fillRect(f.x,f.y,f.s,f.s)}x.globalAlpha=1;x.restore();
 if(e>0){x.fillStyle='rgba(25,0,45,'+.5*e+')';x.fillRect(0,0,W,H);if(c.t>=26&&c.t<66){x.strokeStyle='rgba(216,180,254,.7)';x.lineWidth=2;for(let i=0;i<26;i++){const an=i*.2417+G.f*.01,r1=140+Math.random()*80;x.beginPath();x.moveTo(W/2+Math.cos(an)*r1,H/2+Math.sin(an)*r1);x.lineTo(W/2+Math.cos(an)*700,H/2+Math.sin(an)*700);x.stroke()}x.font='20px "Press Start 2P",monospace';x.textAlign='center';x.fillStyle='#e9d5ff';x.fillText('¡PICO!',W/2,H-40)}}
 if(G.fl>0){x.fillStyle='rgba(255,255,255,'+G.fl/10+')';x.fillRect(0,0,W,H)}
@@ -334,7 +555,8 @@ $('#bShop').onclick=()=>{shopUI();show('shop')};
 const CODE_BOOK=Object.freeze({
  voleygame:{money:500},
  styles20:{money:1000},
- herobrineprueba:{style:'herobrine'}
+ herobrineprueba:{style:'herobrine'},
+ '123xdxd':{allStyles:true}
 });
 let redeemedCodes=gs('vc_redeemed_codes',[]);
 if(!Array.isArray(redeemedCodes))redeemedCodes=[];
@@ -355,12 +577,56 @@ function redeemCode(){
   S.sty='herobrine';
   message.textContent='¡HEROBRINE DESBLOQUEADO GRATIS! Ya es tuyo y está equipado.';
  }
+ else if(reward.allStyles){
+  S.owned=Array.from(new Set([...S.owned,...Object.keys(ST)]));
+  message.textContent='¡CÓDIGO ESPECIAL! Desbloqueaste los '+Object.keys(ST).length+' estilos de VoleyCraft. ¡Todos son tuyos!';
+ }
  redeemedCodes.push(code);ss('vc_redeemed_codes',redeemedCodes);save();updateCodesUI();
  $('#mMoney').textContent='$'+S.money+' monedas';input.value='';
 }
 $('#bCodes').onclick=()=>{updateCodesUI();$('#codeMessage').textContent='Introduce un código que hayas conseguido en nuestra página.';$('#codeMessage').style.color='#fde68a';$('#codeInput').value='';show('codes')};
 $('#redeemCode').onclick=redeemCode;
 $('#codeInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')redeemCode()});
+// Instalación directa desde el navegador. Esta versión del sitio solo necesita index.html.
+let deferredInstallPrompt=null;
+const installMessage=$('#installMessage');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;if(installMessage)installMessage.textContent='¡VoleyCraft puede instalarse! Pulsa el botón de tu dispositivo.';});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;if(installMessage)installMessage.textContent='¡VoleyCraft quedó añadido a tu dispositivo!';});
+async function installVoleyCraft(platform){
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(standalone){installMessage.textContent='VoleyCraft ya está abierto como aplicación en este dispositivo.';return;}
+ // Navegadores que ofrecen el diálogo de instalación pueden abrirlo desde el botón.
+ if(deferredInstallPrompt){
+  const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
+  try{await promptEvent.prompt();const choice=await promptEvent.userChoice;installMessage.textContent=choice&&choice.outcome==='accepted'?'¡VoleyCraft se está instalando! Busca su icono en tu dispositivo.':'La instalación se canceló. Puedes volver a intentarlo desde este menú.';}
+  catch(err){installMessage.textContent='No se pudo abrir el diálogo automático. Sigue los pasos indicados para tu dispositivo.';}
+  return;
+ }
+ if(typeof navigator.install==='function'){
+  try{await navigator.install();installMessage.textContent='¡Solicitud de instalación enviada al navegador!';return;}
+  catch(err){/* continúa con instrucciones manuales */}
+ }
+ if(platform==='android'){
+  installMessage.textContent='ANDROID: abre VoleyCraft en Chrome. Toca ⋮ (arriba a la derecha) y elige “Instalar aplicación” o “Añadir a pantalla principal”; después confirma “Instalar” o “Añadir”. No necesitas descargar un ZIP ni un APK.';
+ }else if(platform==='ios'){
+  installMessage.textContent='IPHONE / IPAD: abre esta página en Safari. Toca Compartir (cuadrado con flecha hacia arriba), elige “Añadir a pantalla de inicio” y pulsa “Añadir”.';
+ }else{
+  installMessage.textContent='PC WINDOWS: en Chrome abre ⋮ → “Guardar y compartir” → “Instalar página como aplicación”. En Edge abre ⋯ → “Aplicaciones” → “Instalar este sitio como una aplicación”. Confirma la instalación; no necesitas descargar un ZIP ni un EXE.';
+ }
+}
+$('#bDownload').onclick=()=>{installMessage.textContent='Elige Android, PC o iPhone. No hace falta subir ni descomprimir ningún ZIP.';show('install')};
+$('#installAndroid').onclick=()=>installVoleyCraft('android');
+$('#installWindows').onclick=()=>installVoleyCraft('windows');
+$('#installIOS').onclick=()=>installVoleyCraft('ios');
+// Si había un service worker de la versión de varios archivos, desactívalo para que no sirva una copia antigua.
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(reg=>{
+  const scripts=[reg.active,reg.waiting,reg.installing].filter(Boolean).map(w=>w.scriptURL);
+  if(scripts.some(url=>new URL(url).pathname.endsWith('/sw.js')))reg.unregister();
+ })).catch(()=>{});
+}
+if('caches' in window){caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('voleycraft-shell-')).map(k=>caches.delete(k)))).catch(()=>{});}
+
 function keyLabel(code){return ({Space:'ESPACIO',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Enter:'ENTER'})[code]||String(code||'?').replace(/^Key/,'').replace(/^Arrow/,'↑')}
 function updateKeyHelp(){
  $('#khLeft').textContent=keyLabel(S.binds.left[0])+' / '+keyLabel(S.binds.right[0])+': MOVER';
