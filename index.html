@@ -131,6 +131,18 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 #sItems>.row>div:first-child>div:nth-child(2){font:11px/1.4 'Courier New',monospace;color:#e5e7eb;margin-top:3px}
 #sItems>.row>div:first-child>div:nth-child(3){font:700 10px 'Courier New',monospace;margin-top:5px}
 @media(max-width:600px){#sItems>.row{align-items:flex-start}#sItems>.row .mb{font-size:8px!important;padding:7px 8px!important;white-space:nowrap}#sItems>.row>div:first-child>div:nth-child(2){font-size:10px}}
+/* Menú compacto solo en teléfonos; la interfaz de escritorio no cambia. */
+.phone-ui #menu{gap:clamp(8px,1.3vh,13px);padding-top:max(42px,env(safe-area-inset-top,0px))}
+.phone-ui #menu .mlogo{font-size:clamp(34px,9vw,48px)}
+.phone-ui #menu .splash{font-size:10px;bottom:-18px}
+.phone-ui #menu .mcard{font-size:10px;gap:10px;padding:6px 10px}
+.phone-ui #menu .mb{font-size:10px!important;padding:8px 11px!important;min-width:0!important}
+.phone-ui #menu .mplay{font-size:clamp(17px,4.7vw,21px)!important;padding:11px 22px!important;min-width:min(66vw,270px)!important}
+.phone-ui #menu .mrow{gap:9px}
+.phone-ui #menu .mrow .mb{font-size:10px!important;padding:8px 12px!important;min-width:0!important}
+.phone-ui #menu #bFr,.phone-ui #menu #bCodes{font-size:9px!important;padding:6px 8px!important}
+.phone-ui #menu .mfoot{font-size:7px;padding:0 8px;gap:6px;flex-wrap:wrap}
+@media(max-height:430px) and (orientation:landscape){.phone-ui #menu{gap:5px;padding-top:30px}.phone-ui #menu .mlogo{font-size:32px}.phone-ui #menu .mplay{padding:7px 18px!important}.phone-ui #menu .mfoot{bottom:4px}}
 </style></head><body>
 <div id="wrap">
 <div id="stage"><canvas id="cv" width="900" height="480"></canvas>
@@ -162,7 +174,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <div class="scr" id="set"><div class="pn"><h2>AJUSTES · CONTROLES</h2><div id="keys" style="display:grid;grid-template-columns:1fr 1fr;gap:.8cqw 2cqw"></div><div>Toca un control y pulsa la tecla nueva.</div>
 <div class="row"><span>SONIDO</span><button class="mb sm" id="tSnd"></button></div><div class="row"><span>BOTONES TÁCTILES</span><button class="mb sm" id="tTch"></button></div>
 <div style="display:flex;gap:1.5cqw"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="kRes">RESTABLECER</button></div>
-<details class="turn-config"><summary>🌐 CONEXIONES ENTRE REDES (TURN)</summary><p>STUN viene activado. Para conectar también detrás de redes muy restrictivas, pega aquí la URL de credenciales TURN de Metered (API key de credencial, no la Secret Key). Pega la misma URL de credenciales TURN en Ajustes de ambos dispositivos. Usa la API key de credenciales, nunca la Secret Key.</p><input id="turnUrlInput" type="url" inputmode="url" autocomplete="off" placeholder="https://tuapp.metered.live/api/v1/turn/credentials?apiKey=..."><button type="button" class="mb sm" id="saveTurnConfig">GUARDAR TURN</button><div id="turnStatus" aria-live="polite">TURN opcional: STUN está activo.</div><p>Consigue una credencial en <a href="https://www.metered.ca/tools/openrelay/" target="_blank" rel="noopener" style="color:#86efac">Metered Open Relay</a>.</p></details>
+<details class="turn-config"><summary>🌐 CONEXIONES ENTRE REDES (TURN)</summary><p>VoleyCraft activa automáticamente los servidores STUN y TURN compartidos de PeerJS para intentar conectar jugadores desde redes diferentes. Si una red muy restrictiva sigue bloqueando la partida, puedes añadir una URL de credenciales TURN de Metered (API key de credencial, nunca la Secret Key) en ambos dispositivos.</p><input id="turnUrlInput" type="url" inputmode="url" autocomplete="off" placeholder="https://tuapp.metered.live/api/v1/turn/credentials?apiKey=..."><button type="button" class="mb sm" id="saveTurnConfig">GUARDAR TURN</button><div id="turnStatus" aria-live="polite">TURN opcional: STUN está activo.</div><p>Consigue una credencial en <a href="https://www.metered.ca/tools/openrelay/" target="_blank" rel="noopener" style="color:#86efac">Metered Open Relay</a>.</p></details>
 </div></div>
 
 <div class="scr" id="end"><div class="logo" id="eT" style="font-size:6cqw"></div><div class="gold" id="eS"></div><div style="display:flex;gap:2cqw"><button class="mb sm on2" id="eR">REVANCHA</button><button class="mb sm" id="eM">MENÚ</button></div></div>
@@ -739,14 +751,18 @@ function saveTurnConfig(){
  if(ME){const old=ME;ME=null;netOpening=false;try{old.destroy()}catch(e){}}
  status.textContent='Probando configuración TURN…';
  loadIceConfig().then(()=>{
-  status.textContent=turnRelayReady?'TURN listo. Repite esta configuración en el otro dispositivo.':'No se pudo validar TURN; STUN seguirá activo. Revisa la URL y la credencial.';
+  status.textContent=turnRelayReady?'TURN de PeerJS activo'+(urlText?' y TURN adicional guardado.':' como respaldo automático.'):'TURN no disponible; revisa la conexión.';
   net();
- }).catch(()=>{status.textContent='No se pudo cargar TURN. STUN seguirá activo.';iceConfigReady=true;net()});
+ }).catch(()=>{status.textContent='No se pudo cargar el TURN adicional; se conserva el respaldo de PeerJS.';iceConfigReady=true;net()});
 }
 function tch(){
  const touchCapable=(navigator.maxTouchPoints||0)>0||('ontouchstart' in window)||matchMedia('(any-pointer: coarse)').matches;
- const t=S.touch=='on'||(S.touch=='auto'&&touchCapable);
+ const t=S.touch==='on'||(S.touch==='auto'&&touchCapable);
+ const ua=navigator.userAgent||'';
+ const shortSide=Math.min(Number(screen.width)||innerWidth,Number(screen.height)||innerHeight);
+ const phoneLike=!!(navigator.userAgentData&&navigator.userAgentData.mobile)||/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(ua)||(touchCapable&&shortSide<=600);
  document.body.classList.toggle('tcon',t);
+ document.body.classList.toggle('phone-ui',phoneLike);
  updateKeyHelp();updateTutHint();
 }
 /* ---------- ajuste real del viewport al girar móviles ---------- */
@@ -793,15 +809,22 @@ const friendPollAfter=Object.create(null);
 const pid=f=>'voleycraft26-'+String(f).toLowerCase()+'-p';
 /* PeerServer coordina el encuentro. STUN intenta conexión directa; TURN es el relevo
    para NAT/firewalls estrictos. La URL Metered se guarda en este navegador. */
-const PEER_OPTIONS={host:'0.peerjs.com',port:443,path:'/',secure:true,debug:0,config:{iceServers:[
+/* PeerJS 1.5.5 documenta estos relays TURN en su configuración predeterminada.
+   Antes el juego sustituía esa lista por STUN solamente, desactivando sin querer
+   el relay que permite atravesar muchos NAT de operadores móviles y redes escolares. */
+const PEERJS_FALLBACK_ICE=[
  {urls:'stun:stun.l.google.com:19302'},
- {urls:'stun:stun.cloudflare.com:3478'}
-],sdpSemantics:'unified-plan'}};
-let iceConfigReady=false,iceConfigPromise=null,turnRelayReady=false;
+ {urls:'stun:stun.cloudflare.com:3478'},
+ {urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}
+];
+const PEER_OPTIONS={host:'0.peerjs.com',port:443,path:'/',secure:true,debug:0,config:{iceServers:PEERJS_FALLBACK_ICE,sdpSemantics:'unified-plan'}};
+let iceConfigReady=false,iceConfigPromise=null,turnRelayReady=true;
 function loadIceConfig(){
  if(iceConfigPromise)return iceConfigPromise;
  iceConfigPromise=(async()=>{
-  const ice=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
+  /* Siempre conservar el TURN público de PeerJS. Metered se añade como segundo
+     respaldo opcional; nunca se reemplaza la lista base por STUN-only. */
+  const ice=PEERJS_FALLBACK_ICE.map(v=>({...v,urls:Array.isArray(v.urls)?v.urls.slice():v.urls}));
   const urlText=gs('vc_turn_url','');
   if(urlText){
    try{
@@ -815,9 +838,10 @@ function loadIceConfig(){
     const valid=servers.filter(v=>v&&(typeof v.urls==='string'||Array.isArray(v.urls)||typeof v.url==='string'));
     const hasTurn=valid.some(v=>(Array.isArray(v.urls)?v.urls:[v.urls||v.url]).some(u=>/^turns?:/i.test(String(u))));
     if(!hasTurn)throw new Error('La respuesta no contiene servidores TURN');
-    ice.push(...valid);turnRelayReady=true;
-   }catch(err){console.warn('VoleyCraft: TURN no disponible; se usará STUN.',err);turnRelayReady=false}
+    ice.push(...valid);
+   }catch(err){console.warn('VoleyCraft: TURN adicional no disponible; se conserva el TURN de PeerJS.',err)}
   }
+  turnRelayReady=ice.some(v=>(Array.isArray(v.urls)?v.urls:[v.urls||v.url]).some(u=>/^turns?:/i.test(String(u))));
   PEER_OPTIONS.config={iceServers:ice,sdpSemantics:'unified-plan'};iceConfigReady=true;
  })();
  return iceConfigPromise;
@@ -910,7 +934,15 @@ function bind(c){
 function hd(c,m){if(!m)return;const t=m.t,f=NM.test(m.f||'')?m.f.toLowerCase():'';
  if(t=='ping'&&f){if(m.rq&&!FD.fr.includes(f)&&!FD.rq.includes(f)){FD.rq.push(f);sv();frUI()}sendPeer(c,{t:'st',s:NET&&NET.role!='spec'?'play':'on',h:NET?(NET.role=='host'?ME.id:NET.hid):'',fr:FD.fr.includes(f)?1:0})}
  else if(t=='inv'&&f){if(!INV.includes(f))INV.push(f);invUI();sendPeer(c,{t:'ok'})}
- else if(t=='room_join'&&f){if(ROOM_HOST&&ROOM_HOST.peer&&!NET){const hostPeer=ROOM_HOST.peer,code=ROOM_HOST.code;ROOM_HOST=null;$('#createRoom').textContent='🏠 CREAR SALA';setRoomStatus('¡Rival conectado! Iniciando partida…');startHost(c,f,hostPeer);sendPeer(c,{t:'room_go',f:S.name,code})}else sendPeer(c,{t:'room_no'})}
+ else if(t==='room_join'&&f){
+  if(ROOM_HOST&&ROOM_HOST.peer&&ROOM_HOST.peer.open&&!NET){
+   const hostPeer=ROOM_HOST.peer,code=ROOM_HOST.code;
+   ROOM_HOST=null;$('#createRoom').textContent='🏠 CREAR SALA';
+   setRoomStatus('¡'+f.toUpperCase()+' SE UNIÓ! Iniciando partida…');
+   startHost(c,f,hostPeer);
+   sendPeer(c,{t:'room_go',f:S.name,code});
+  }else sendPeer(c,{t:'room_no'});
+ }
  else if(t=='join'&&f){if((WAIT[f]||MM)&&!NET){delete WAIT[f];startHost(c,f);sendPeer(c,{t:'go',f:S.name})}else sendPeer(c,{t:'no'})}
  else if(t=='spec'&&f){if(NET&&NET.role=='host'){NET.sp.push(c);sendPeer(c,{t:'sp',n:[G.ln,G.rn]})}else sendPeer(c,{t:'no'})}
  else if(NET&&c===NET.conn){if(t=='in'&&NET.role=='host'){NET.h=m.h||{};for(const k in m.p||{})NET.pend[k]=1;C.sty=ST[m.s]?m.s:''}else if(t=='sn'&&NET.role!='host')snap(m)}
@@ -989,14 +1021,18 @@ function joinRoomByCode(){
  if(ROOM_JOINING){tt('Ya estás intentando entrar a una sala');return}
  let c,finished=false,timer=null;
  const fail=message=>{if(finished)return;finished=true;if(timer)clearTimeout(timer);ROOM_JOINING=null;setRoomStatus(message);try{c&&c.close()}catch(_){}};
- timer=setTimeout(()=>fail('No se encontró la sala. Comprueba el código y que el anfitrión siga conectado.'),20000);
+ timer=setTimeout(()=>fail('No se encontró la sala o la red tardó demasiado. Comprueba el código y que el anfitrión siga conectado.'),45000);
  setRoomStatus('Conectando a la sala '+code+'…');
  try{c=ME.connect(roomPeerId(code),{reliable:true,serialization:'json'})}catch(e){fail('No se pudo conectar con esa sala.');return}
  ROOM_JOINING=c;
  c.on('open',()=>{if(!finished){try{c.send({t:'room_join',f:S.name})}catch(e){fail('No se pudo enviar la solicitud de entrada.')}}});
  c.on('data',m=>{if(finished||!m)return;if(m.t==='room_go'){finished=true;if(timer)clearTimeout(timer);ROOM_JOINING=null;$('#roomCodeInput').value='';setRoomStatus('');startGuest(c,m.f||'Anfitrión')}else if(m.t==='room_no')fail('La sala está llena o ya empezó la partida.')});
- c.on('error',()=>fail('No se pudo conectar. Revisa el código y tu conexión.'));
- c.on('close',()=>{if(!finished)fail('El anfitrión cerró la sala.')});
+ c.on('error',err=>{
+  const type=err&&err.type;
+  if(type==='peer-unavailable')fail('No existe una sala activa con ese código. Pide al anfitrión que la cree de nuevo.');
+  else fail('No se pudo establecer la conexión remota. Comprueba Internet en ambos dispositivos e inténtalo otra vez.');
+ });
+ c.on('close',()=>{if(!finished)fail('El anfitrión cerró la sala o perdió la conexión.')});
 }
 $('#createRoom').onclick=createRoom;
 $('#joinRoom').onclick=joinRoomByCode;
@@ -1045,7 +1081,7 @@ addEventListener('online',()=>{if(S.name&&!ME){netRetries=0;if(netRetryTimer){cl
 addEventListener('offline',()=>netUI(0));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!S.name)return;if(ME&&ME.disconnected&&!ME.destroyed){try{ME.reconnect()}catch(e){}}else if(!ME)net()});
 netUI(S.name?1:0);
-$('#turnStatus').textContent=gs('vc_turn_url','')?'TURN guardado; se comprobará al conectar.':'STUN activo. Configura TURN para redes que bloqueen conexiones directas.';
+$('#turnStatus').textContent=gs('vc_turn_url','')?'TURN de PeerJS + TURN personalizado guardados.':'STUN y TURN de PeerJS activados automáticamente.';
 P.x=140;C.x=760;tch();updateKeyHelp();updateGateUI();queueViewportSync();net();requestAnimationFrame(loop);
 {const tips=['Pulsa S justo antes de que caiga la pelota para salvarla','Coloca (Q) y remata (E): el mejor ataque','Bloquea (R) pegado a la red','Los estilos tienen enfriamiento: úsalos con cabeza','Rallys largos = pelota más rápida y más tensión'];$('#ldtip').textContent='Consejo: '+tips[Math.random()*tips.length|0];const t0=performance.now();(function ld(){const p=Math.min(100,Math.round((performance.now()-t0)/31));$('#ldp').textContent=p+'%';if(p<100)requestAnimationFrame(ld)})()}
 setTimeout(()=>{$('#load').style.opacity=0;setTimeout(()=>{$('#load').classList.remove('on');if(!S.name){$('#nm').value='';$('#nerr').textContent='';show('name')}else if(!S.tutorialDone)startTutorial();else toMenu()},500)},3100);
