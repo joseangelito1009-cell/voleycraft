@@ -10,7 +10,7 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px);width:100%;height:100%;overflow:hidden}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:'Press Start 2P','Courier New',monospace;min-height:100%;overflow:hidden;display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#wrap{width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#wrap{width:var(--vc-viewport-width,100vw);height:var(--vc-viewport-height,100dvh);display:flex;flex-direction:column;overflow:hidden;min-width:0;min-height:0}
 #stage{position:relative;container-type:inline-size;flex:1 1 auto;min-height:0;width:100%;height:100%;aspect-ratio:auto;background:#1e90ff;overflow:hidden;border:0;box-shadow:none}
 canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(8,14,34,.72);z-index:5;text-align:center;font-size:1.6cqw;line-height:1.6}
@@ -716,6 +716,37 @@ function tch(){
  document.body.classList.toggle('tcon',t);
  updateKeyHelp();updateTutHint();
 }
+/* ---------- adaptación segura al girar el celular ---------- */
+let viewportSyncFrame=0,lastViewportOrientation='';
+function releaseControlsAfterRotate(){
+ K.h={};K.p={};
+ document.querySelectorAll('.tb').forEach(b=>b.classList.remove('is-down'));
+ last=0;acc=0;
+}
+function syncGameViewport(){
+ viewportSyncFrame=0;
+ const vv=window.visualViewport;
+ const vw=Math.max(1,Math.round(vv&&vv.width?vv.width:window.innerWidth||document.documentElement.clientWidth));
+ const vh=Math.max(1,Math.round(vv&&vv.height?vv.height:window.innerHeight||document.documentElement.clientHeight));
+ document.documentElement.style.setProperty('--vc-viewport-width',vw+'px');
+ document.documentElement.style.setProperty('--vc-viewport-height',vh+'px');
+ const orientation=vw>=vh?'landscape':'portrait';
+ if(lastViewportOrientation&&orientation!==lastViewportOrientation)releaseControlsAfterRotate();
+ lastViewportOrientation=orientation;
+ tch();
+ if(G.tutorial)updateTutHint();
+ if(G.on)draw();
+}
+function queueViewportSync(){if(viewportSyncFrame)return;viewportSyncFrame=requestAnimationFrame(syncGameViewport)}
+addEventListener('resize',queueViewportSync,{passive:true});
+addEventListener('orientationchange',()=>{
+ releaseControlsAfterRotate();
+ queueViewportSync();
+ // En algunos móviles el navegador actualiza el viewport unos instantes después del giro.
+ setTimeout(queueViewportSync,120);
+ setTimeout(queueViewportSync,360);
+},{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',queueViewportSync,{passive:true});
 /* ---------- online (amistades, invitaciones, partidas) ---------- */
 let ME=null,NET=null,MM=null,WAIT={},PQ={},FS={},INV=[],tries=0;
 let netRetryTimer=null,netOpening=false,peerLibRetries=0,pollBusy=false,netRetries=0;
