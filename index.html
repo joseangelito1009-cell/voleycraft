@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%230b3b2c%22/%3E%3Cpath d=%22M9 32h46M32 9v46%22 stroke=%22%23facc15%22 stroke-width=%224%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2216%22 fill=%22%23fff%22 stroke=%22%231d4ed8%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b1020;--ink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);width:100%;height:100%;overflow:hidden}
+:root{--bg:#0b1020;--ink:#fff;--vc-vw:100vw;--vc-vh:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);width:var(--vc-vw,100vw);height:var(--vc-vh,100dvh);overflow:hidden;overscroll-behavior:none}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{width:100%;height:100%;background:var(--bg);color:var(--ink);font-family:'Press Start 2P','Courier New',monospace;min-height:100%;overflow:hidden;display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#wrap{width:var(--vc-viewport-width,100vw);height:var(--vc-viewport-height,100dvh);display:flex;flex-direction:column;overflow:hidden;min-width:0;min-height:0}
+body{position:fixed;inset:0;width:var(--vc-vw,100vw);height:var(--vc-vh,100dvh);background:var(--bg);color:var(--ink);font-family:'Press Start 2P','Courier New',monospace;min-width:0;min-height:0;overflow:hidden;display:block;user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
+#wrap{position:fixed;inset:0;width:var(--vc-vw,100vw);height:var(--vc-vh,100dvh);min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 #stage{position:relative;container-type:inline-size;flex:1 1 auto;min-height:0;width:100%;height:100%;aspect-ratio:auto;background:#1e90ff;overflow:hidden;border:0;box-shadow:none}
 canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:rgba(8,14,34,.72);z-index:5;text-align:center;font-size:1.6cqw;line-height:1.6}
@@ -71,6 +71,19 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 .in{font:inherit;font-size:1.6cqw;padding:.9cqw;background:#000;color:#fff;border:.4cqw solid #888;width:24cqw;outline:none}
 #tt{position:absolute;bottom:3cqw;left:50%;transform:translateX(-50%);background:#000;border:.3cqw solid #fde047;color:#fff;padding:1cqw 2cqw;font-size:1.4cqw;z-index:12;display:none;text-align:center}
 #invb{position:absolute;top:1.2cqw;left:50%;transform:translateX(-50%);z-index:7;display:none;flex-direction:column;gap:.8cqw}
+/* Salas privadas con código */
+.room-tools{display:grid;grid-template-columns:1fr minmax(82px,.7fr) auto;gap:8px;align-items:center;width:100%;margin-top:8px}
+.room-tools .mb{min-width:0!important;font-size:clamp(8px,1vw,11px)!important;padding:9px 10px!important;white-space:nowrap}
+#roomCodeInput{width:100%;min-width:0;text-align:center;text-transform:uppercase;font:700 15px 'Courier New',monospace;letter-spacing:3px;padding:9px 6px;background:#061226;color:#fde047;border:2px solid #60a5fa;outline:none}
+#roomStatus{min-height:28px;width:100%;font:700 11px/1.45 'Courier New',monospace;color:#fde68a;text-align:center;overflow-wrap:anywhere}
+#roomStatus button{margin-left:8px;padding:5px 9px;background:#2563eb;color:#fff;border:2px solid #07152b;font:700 10px 'Courier New',monospace;cursor:pointer}
+.turn-config{display:flex;flex-direction:column;gap:8px;margin-top:8px;padding:9px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);font:11px/1.45 'Courier New',monospace;text-align:left}
+.turn-config summary{cursor:pointer;color:#fde047;font-weight:900}
+.turn-config p{color:#e5e7eb}
+.turn-config input{width:100%;min-width:0;padding:9px;background:#050b18;color:#fff;border:2px solid #64748b;font:12px 'Courier New',monospace}
+.turn-config button{align-self:flex-start}
+#turnStatus{min-height:18px;color:#fde68a;font:700 10px/1.4 'Courier New',monospace}
+@media(max-width:560px){.room-tools{grid-template-columns:1fr 82px 1fr;gap:5px}.room-tools .mb{font-size:7px!important;padding:8px 5px!important}#roomCodeInput{font-size:13px;letter-spacing:2px}#roomStatus{font-size:10px}.turn-config{font-size:10px}}
 /* Botón de códigos estilo Minecraft */
 .code-corner{position:absolute!important;top:12px!important;right:12px!important;left:auto!important;z-index:6;min-width:0!important;padding:10px 14px!important;font:700 clamp(9px,1.25vw,14px)/1.2 'Courier New',monospace!important;letter-spacing:1px;background:linear-gradient(180deg,#36ed91 0%,#159653 48%,#086238 100%)!important;color:#fff7bd!important;border:3px solid #061b11!important;border-radius:0!important;box-shadow:inset -4px -4px #064329,inset 4px 4px #9affc0,0 0 0 3px #facc15,4px 4px 0 #000!important;text-shadow:2px 2px #064329!important}
 .code-corner:hover,.code-corner:focus-visible{background:linear-gradient(180deg,#72ffb2,#16a05b 55%,#08703b)!important;outline:2px solid #fff!important}
@@ -139,7 +152,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 <div class="scr" id="name"><div class="pn" style="align-items:center;width:52cqw"><h2>ELIGE TU NOMBRE</h2><input id="nm" maxlength="12" placeholder="Nombre" autocomplete="off"><div class="err" id="nerr"></div><div style="display:flex;gap:1.5cqw"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="nOk">CONFIRMAR</button></div></div></div>
 
 <div class="scr" id="play"><div class="pn"><h2 id="hi"></h2><div>NIVEL DE CPU</div><div id="lvs" style="display:flex;gap:1cqw;flex-wrap:wrap"></div><div>PUNTOS PARA GANAR: <span id="wp"></span> <button class="mb sm" id="wm">−</button> <button class="mb sm" id="wpl">+</button></div>
-<div class="row"><input class="in" id="sIn" maxlength="12" placeholder="Usuario" autocomplete="off"><button class="mb sm" id="sBtn">🔎 BUSCAR JUGADOR</button></div><div id="sRes" class="gold" style="min-height:2em"></div><div style="display:flex;gap:1.5cqw;flex-wrap:wrap"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="bMM">🌐 BUSCAR PARTIDA</button><button class="mb sm on2" id="go">¡JUGAR!</button></div></div></div>
+<div class="row"><input class="in" id="sIn" maxlength="12" placeholder="Usuario" autocomplete="off"><button class="mb sm" id="sBtn">🔎 BUSCAR JUGADOR</button></div><div id="sRes" class="gold" style="min-height:2em"></div><div style="display:flex;gap:1.5cqw;flex-wrap:wrap"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="bMM">🌐 BUSCAR PARTIDA</button><button class="mb sm on2" id="go">¡JUGAR!</button></div><div class="room-tools"><button class="mb sm on2" id="createRoom">🏠 CREAR SALA</button><input id="roomCodeInput" maxlength="6" autocomplete="off" spellcheck="false" placeholder="CÓDIGO"><button class="mb sm" id="joinRoom">UNIRSE</button></div><div id="roomStatus" aria-live="polite"></div></div></div>
 
 <div class="scr" id="fr"><div class="pn"><h2>AMISTADES <span class="nd" style="font-size:1.2cqw;margin-left:1cqw">● ONLINE</span></h2><div class="row"><input class="in" id="fIn" maxlength="12" placeholder="Usuario del amigo" autocomplete="off"><button class="mb sm" id="fAdd">➕ AGREGAR</button></div><div class="err" id="fErr"></div><div id="fl" style="display:flex;flex-direction:column;gap:1cqw"></div><button class="mb sm" data-back>ATRÁS</button></div></div>
 <div class="scr" id="codes"><div class="code-panel"><div class="code-brand">✦ VOLEYCRAFT · RECOMPENSAS ✦</div><h2>BIENVENIDO A LA ZONA DE CÓDIGOS</h2><div class="code-intro">Los códigos oficiales se publican en nuestra página de códigos. Entra allí para descubrir los códigos disponibles y vuelve aquí para canjearlos.</div><div class="code-note code-note-highlight">📜 ¡NUEVOS CÓDIGOS Y RECOMPENSAS EN NUESTRA PÁGINA OFICIAL!</div><label class="code-label" for="codeInput">ESCRIBE TU CÓDIGO:</label><input class="code-input" id="codeInput" maxlength="32" placeholder="INTRODUCE EL CÓDIGO" autocomplete="off" spellcheck="false"><button class="code-submit" id="redeemCode">⛏ CANJEAR CÓDIGO</button><div class="code-message" id="codeMessage" aria-live="polite">Introduce un código que hayas conseguido en nuestra página.</div><div class="code-note" id="codeMoney">MONEDAS: $0 · Cada código se puede canjear una vez.</div><button class="mb sm" data-back>VOLVER AL MENÚ</button></div></div>
@@ -148,7 +161,9 @@ canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
 
 <div class="scr" id="set"><div class="pn"><h2>AJUSTES · CONTROLES</h2><div id="keys" style="display:grid;grid-template-columns:1fr 1fr;gap:.8cqw 2cqw"></div><div>Toca un control y pulsa la tecla nueva.</div>
 <div class="row"><span>SONIDO</span><button class="mb sm" id="tSnd"></button></div><div class="row"><span>BOTONES TÁCTILES</span><button class="mb sm" id="tTch"></button></div>
-<div style="display:flex;gap:1.5cqw"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="kRes">RESTABLECER</button></div></div></div>
+<div style="display:flex;gap:1.5cqw"><button class="mb sm" data-back>ATRÁS</button><button class="mb sm" id="kRes">RESTABLECER</button></div>
+<details class="turn-config"><summary>🌐 CONEXIONES ENTRE REDES (TURN)</summary><p>STUN viene activado. Para conectar también detrás de redes muy restrictivas, pega aquí la URL de credenciales TURN de Metered (API key de credencial, no la Secret Key). Pega la misma URL de credenciales TURN en Ajustes de ambos dispositivos. Usa la API key de credenciales, nunca la Secret Key.</p><input id="turnUrlInput" type="url" inputmode="url" autocomplete="off" placeholder="https://tuapp.metered.live/api/v1/turn/credentials?apiKey=..."><button type="button" class="mb sm" id="saveTurnConfig">GUARDAR TURN</button><div id="turnStatus" aria-live="polite">TURN opcional: STUN está activo.</div><p>Consigue una credencial en <a href="https://www.metered.ca/tools/openrelay/" target="_blank" rel="noopener" style="color:#86efac">Metered Open Relay</a>.</p></details>
+</div></div>
 
 <div class="scr" id="end"><div class="logo" id="eT" style="font-size:6cqw"></div><div class="gold" id="eS"></div><div style="display:flex;gap:2cqw"><button class="mb sm on2" id="eR">REVANCHA</button><button class="mb sm" id="eM">MENÚ</button></div></div>
 </div>
@@ -633,7 +648,7 @@ if(G.on){hud();hud2()}}
 /* ---------- pantallas ---------- */
 const scrs=[...document.querySelectorAll('.scr')];function show(id){scrs.forEach(s=>s.classList.toggle('on',s.id==id));document.body.classList.toggle('playing',!id&&!!G.on)}
 const SPL=['¡Remata con estilo!','¡Ahora con Herobrine!','¡Salva con S!','¡Bloquea en la red!','¡Ojo con el Creeper!','¡Rally infinito!','¡Punto de oro!','¡Sin red de seguridad!'];
-function toMenu(){netStop();stopMM();G.ln=G.rn='';G.tutorial=false;$('#eR').style.display='';$('#eR').textContent='REVANCHA';$('#eM').textContent='MENÚ';G.on=0;G.st='menu';$('#pause').style.display='none';$('#mMoney').textContent='$'+S.money+' monedas';show('menu');$('#mUser').textContent='🏐 '+(S.name||'INVITADO').toUpperCase();$('#splash').textContent=SPL[Math.random()*SPL.length|0];netUI();updateGateUI();updateTutHint();invUI();frUI()}
+function toMenu(){closeRoomLobby();netStop();stopMM();G.ln=G.rn='';G.tutorial=false;$('#eR').style.display='';$('#eR').textContent='REVANCHA';$('#eM').textContent='MENÚ';G.on=0;G.st='menu';$('#pause').style.display='none';$('#mMoney').textContent='$'+S.money+' monedas';show('menu');$('#mUser').textContent='🏐 '+(S.name||'INVITADO').toUpperCase();$('#splash').textContent=SPL[Math.random()*SPL.length|0];netUI();updateGateUI();updateTutHint();invUI();frUI()}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=toMenu);
 $('#bPlay').onclick=()=>{if(!S.name){$('#nerr').textContent='';$('#nm').value='';show('name')}else if(!S.tutorialDone)startTutorial();else playUI()};
 function playUI(){if(!S.tutorialDone){startTutorial();return}$('#hi').textContent='¡HOLA, '+S.name.toUpperCase()+'!';$('#wp').textContent=S.win;$('#lvs').innerHTML='';LV.forEach((n,i)=>{const b=document.createElement('button');b.className='mb sm'+(i==S.lv?' on2':'');b.textContent=(i+1)+'·'+n;b.onclick=()=>{S.lv=i;save();playUI()};$('#lvs').appendChild(b)});show('play')}
@@ -710,45 +725,65 @@ $('#tSnd').textContent=S.snd?'SÍ':'NO';$('#tTch').textContent={auto:'AUTO',on:'
 $('#bSet').onclick=()=>{rb=null;keysUI();show('set')};
 $('#tSnd').onclick=()=>{S.snd=!S.snd;save();keysUI()};$('#tTch').onclick=()=>{S.touch={auto:'on',on:'off',off:'auto'}[S.touch];save();keysUI();tch()};
 $('#kRes').onclick=()=>{S.binds=JSON.parse(JSON.stringify(DB));save();keysUI()};
+$('#turnUrlInput').value=gs('vc_turn_url','');
+$('#saveTurnConfig').onclick=saveTurnConfig;
+function saveTurnConfig(){
+ const input=$('#turnUrlInput'),status=$('#turnStatus'),urlText=input.value.trim();
+ if(NET){status.textContent='Sal de la partida antes de cambiar los servidores de conexión.';return}
+ if(urlText){
+  try{const u=new URL(urlText);if(u.protocol!=='https:'||!u.hostname.endsWith('.metered.live')||u.pathname!=='/api/v1/turn/credentials'||!u.searchParams.get('apiKey'))throw new Error('url');}
+  catch(e){status.textContent='URL no válida. Pega la URL de credenciales de Metered completa (HTTPS).';return}
+ }
+ if(ROOM_HOST)closeRoomLobby();
+ ss('vc_turn_url',urlText);iceConfigReady=false;iceConfigPromise=null;turnRelayReady=false;
+ if(ME){const old=ME;ME=null;netOpening=false;try{old.destroy()}catch(e){}}
+ status.textContent='Probando configuración TURN…';
+ loadIceConfig().then(()=>{
+  status.textContent=turnRelayReady?'TURN listo. Repite esta configuración en el otro dispositivo.':'No se pudo validar TURN; STUN seguirá activo. Revisa la URL y la credencial.';
+  net();
+ }).catch(()=>{status.textContent='No se pudo cargar TURN. STUN seguirá activo.';iceConfigReady=true;net()});
+}
 function tch(){
  const touchCapable=(navigator.maxTouchPoints||0)>0||('ontouchstart' in window)||matchMedia('(any-pointer: coarse)').matches;
  const t=S.touch=='on'||(S.touch=='auto'&&touchCapable);
  document.body.classList.toggle('tcon',t);
  updateKeyHelp();updateTutHint();
 }
-/* ---------- adaptación segura al girar el celular ---------- */
+/* ---------- ajuste real del viewport al girar móviles ---------- */
 let viewportSyncFrame=0,lastViewportOrientation='';
 function releaseControlsAfterRotate(){
- K.h={};K.p={};
- document.querySelectorAll('.tb').forEach(b=>b.classList.remove('is-down'));
- last=0;acc=0;
+ K.h={};K.p={};document.querySelectorAll('.tb').forEach(b=>b.classList.remove('is-down'));
+ last=performance.now();acc=0;
 }
 function syncGameViewport(){
  viewportSyncFrame=0;
- const vv=window.visualViewport;
- const vw=Math.max(1,Math.round(vv&&vv.width?vv.width:window.innerWidth||document.documentElement.clientWidth));
- const vh=Math.max(1,Math.round(vv&&vv.height?vv.height:window.innerHeight||document.documentElement.clientHeight));
- document.documentElement.style.setProperty('--vc-viewport-width',vw+'px');
- document.documentElement.style.setProperty('--vc-viewport-height',vh+'px');
+ const root=document.documentElement,stage=$('#stage');
+ /* En móviles visualViewport puede conservar durante unos instantes las medidas
+    anteriores a la rotación. innerWidth/innerHeight representan el viewport de
+    diseño que usa el CSS y evitan encoger el juego a una franja. */
+ const vw=Math.max(1,Math.round(window.innerWidth||root.clientWidth||document.body.clientWidth||1));
+ const vh=Math.max(1,Math.round(window.innerHeight||root.clientHeight||document.body.clientHeight||1));
+ root.style.setProperty('--vc-vw',vw+'px');root.style.setProperty('--vc-vh',vh+'px');
  const orientation=vw>=vh?'landscape':'portrait';
  if(lastViewportOrientation&&orientation!==lastViewportOrientation)releaseControlsAfterRotate();
- lastViewportOrientation=orientation;
- tch();
- if(G.tutorial)updateTutHint();
+ lastViewportOrientation=orientation;root.classList.toggle('vc-landscape',orientation==='landscape');
+ const wrap=$('#wrap');if(wrap){wrap.style.width=vw+'px';wrap.style.height=vh+'px';wrap.style.maxWidth='100vw';wrap.style.maxHeight='100dvh'}
+ if(stage){stage.style.width='100%';stage.style.height='100%'}
  if(G.on)draw();
 }
 function queueViewportSync(){if(viewportSyncFrame)return;viewportSyncFrame=requestAnimationFrame(syncGameViewport)}
+function syncAfterOrientation(){releaseControlsAfterRotate();[0,100,250,500,850,1200].forEach(delay=>setTimeout(queueViewportSync,delay))}
 addEventListener('resize',queueViewportSync,{passive:true});
-addEventListener('orientationchange',()=>{
- releaseControlsAfterRotate();
- queueViewportSync();
- // En algunos móviles el navegador actualiza el viewport unos instantes después del giro.
- setTimeout(queueViewportSync,120);
- setTimeout(queueViewportSync,360);
-},{passive:true});
-if(window.visualViewport)window.visualViewport.addEventListener('resize',queueViewportSync,{passive:true});
+addEventListener('orientationchange',syncAfterOrientation,{passive:true});
+if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',syncAfterOrientation);
+if(window.visualViewport){window.visualViewport.addEventListener('resize',queueViewportSync,{passive:true});window.visualViewport.addEventListener('scroll',queueViewportSync,{passive:true})}
+addEventListener('pageshow',queueViewportSync,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncAfterOrientation()});
+if('ResizeObserver' in window){const vcResizeObserver=new ResizeObserver(queueViewportSync);vcResizeObserver.observe(document.documentElement);vcResizeObserver.observe($('#stage'))}
+queueViewportSync();
 /* ---------- online (amistades, invitaciones, partidas) ---------- */
 let ME=null,NET=null,MM=null,WAIT={},PQ={},FS={},INV=[],tries=0;
+let ROOM_HOST=null,ROOM_JOINING=null,ROOM_PENDING_ACTION=null;
 let netRetryTimer=null,netOpening=false,peerLibRetries=0,pollBusy=false,netRetries=0;
 const FD={fr:gs('vc_fr',[]),rq:gs('vc_rq',[]),ou:gs('vc_ou',[])},sv=()=>{for(const k in FD)ss('vc_'+k,FD[k])},NM=/^[A-Za-z0-9_]{3,12}$/;
 for(const k of ['fr','rq','ou'])if(!Array.isArray(FD[k]))FD[k]=[];
@@ -756,7 +791,37 @@ const friendPollAfter=Object.create(null);
 /* PeerJS exige que los IDs empiecen y terminen en caracteres alfanuméricos.
    El sufijo -p permite nombres válidos que terminan en guion bajo. */
 const pid=f=>'voleycraft26-'+String(f).toLowerCase()+'-p';
-const PEER_OPTIONS={host:'0.peerjs.com',port:443,path:'/',secure:true,debug:0};
+/* PeerServer coordina el encuentro. STUN intenta conexión directa; TURN es el relevo
+   para NAT/firewalls estrictos. La URL Metered se guarda en este navegador. */
+const PEER_OPTIONS={host:'0.peerjs.com',port:443,path:'/',secure:true,debug:0,config:{iceServers:[
+ {urls:'stun:stun.l.google.com:19302'},
+ {urls:'stun:stun.cloudflare.com:3478'}
+],sdpSemantics:'unified-plan'}};
+let iceConfigReady=false,iceConfigPromise=null,turnRelayReady=false;
+function loadIceConfig(){
+ if(iceConfigPromise)return iceConfigPromise;
+ iceConfigPromise=(async()=>{
+  const ice=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}];
+  const urlText=gs('vc_turn_url','');
+  if(urlText){
+   try{
+    const u=new URL(urlText);
+    if(u.protocol!=='https:'||!u.hostname.endsWith('.metered.live')||u.pathname!=='/api/v1/turn/credentials'||!u.searchParams.get('apiKey'))throw new Error('URL TURN no válida');
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+    let response;try{response=await fetch(urlText,{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const data=await response.json();
+    const servers=Array.isArray(data)?data:(Array.isArray(data.iceServers)?data.iceServers:[]);
+    const valid=servers.filter(v=>v&&(typeof v.urls==='string'||Array.isArray(v.urls)||typeof v.url==='string'));
+    const hasTurn=valid.some(v=>(Array.isArray(v.urls)?v.urls:[v.urls||v.url]).some(u=>/^turns?:/i.test(String(u))));
+    if(!hasTurn)throw new Error('La respuesta no contiene servidores TURN');
+    ice.push(...valid);turnRelayReady=true;
+   }catch(err){console.warn('VoleyCraft: TURN no disponible; se usará STUN.',err);turnRelayReady=false}
+  }
+  PEER_OPTIONS.config={iceServers:ice,sdpSemantics:'unified-plan'};iceConfigReady=true;
+ })();
+ return iceConfigPromise;
+}
 function tt(t){const e=$('#tt');e.textContent=t;e.style.display='block';clearTimeout(tt.h);tt.h=setTimeout(()=>e.style.display='none',4200)}
 /* Avisos de red silenciosos: solo se muestran si estás usando el online (amistades, búsqueda o partida) y sin repetirse. */
 let netSt=0,nqL={};
@@ -782,6 +847,7 @@ function scheduleNetRetry(delay){
 }
 function net(){
  if(!S.name||netOpening||(ME&&ME.open))return;
+ if(!iceConfigReady){netOpening=true;loadIceConfig().then(()=>{netOpening=false;net()}).catch(()=>{iceConfigReady=true;netOpening=false;net()});return;}
  if(ME&&!ME.destroyed&&ME.disconnected){netUI(1);try{ME.reconnect()}catch(e){}return}
  if(!window.Peer){
   if(peerLibRetries++<8){netUI(1);scheduleNetRetry(1800);return}
@@ -792,7 +858,7 @@ function net(){
  try{p=new Peer(id,PEER_OPTIONS)}catch(e){netOpening=false;nq('No se pudo iniciar el modo online.');scheduleNetRetry(3500);return}
  ME=p;
  openTimer=setTimeout(()=>{if(ME===p&&!p.open){ME=null;netOpening=false;netUI(1);nq('El servidor online está tardando. Reintentando…');try{p.destroy()}catch(_){}scheduleNetRetry()}},20000);
- p.on('open',()=>{if(ME!==p)return;if(openTimer)clearTimeout(openTimer);netOpening=false;netUI(2);tries=0;netRetries=0;if(netRetryTimer){clearTimeout(netRetryTimer);netRetryTimer=null}poll()});
+ p.on('open',()=>{if(ME!==p)return;if(openTimer)clearTimeout(openTimer);netOpening=false;netUI(2);tries=0;netRetries=0;if(netRetryTimer){clearTimeout(netRetryTimer);netRetryTimer=null}poll();if(ROOM_PENDING_ACTION){const action=ROOM_PENDING_ACTION;ROOM_PENDING_ACTION=null;setTimeout(()=>action==='create'?createRoom():joinRoomByCode(),0)}});
  p.on('connection',bind);
  p.on('disconnected',()=>{
   if(ME!==p)return;
@@ -844,6 +910,7 @@ function bind(c){
 function hd(c,m){if(!m)return;const t=m.t,f=NM.test(m.f||'')?m.f.toLowerCase():'';
  if(t=='ping'&&f){if(m.rq&&!FD.fr.includes(f)&&!FD.rq.includes(f)){FD.rq.push(f);sv();frUI()}sendPeer(c,{t:'st',s:NET&&NET.role!='spec'?'play':'on',h:NET?(NET.role=='host'?ME.id:NET.hid):'',fr:FD.fr.includes(f)?1:0})}
  else if(t=='inv'&&f){if(!INV.includes(f))INV.push(f);invUI();sendPeer(c,{t:'ok'})}
+ else if(t=='room_join'&&f){if(ROOM_HOST&&ROOM_HOST.peer&&!NET){const hostPeer=ROOM_HOST.peer,code=ROOM_HOST.code;ROOM_HOST=null;$('#createRoom').textContent='🏠 CREAR SALA';setRoomStatus('¡Rival conectado! Iniciando partida…');startHost(c,f,hostPeer);sendPeer(c,{t:'room_go',f:S.name,code})}else sendPeer(c,{t:'room_no'})}
  else if(t=='join'&&f){if((WAIT[f]||MM)&&!NET){delete WAIT[f];startHost(c,f);sendPeer(c,{t:'go',f:S.name})}else sendPeer(c,{t:'no'})}
  else if(t=='spec'&&f){if(NET&&NET.role=='host'){NET.sp.push(c);sendPeer(c,{t:'sp',n:[G.ln,G.rn]})}else sendPeer(c,{t:'no'})}
  else if(NET&&c===NET.conn){if(t=='in'&&NET.role=='host'){NET.h=m.h||{};for(const k in m.p||{})NET.pend[k]=1;C.sty=ST[m.s]?m.s:''}else if(t=='sn'&&NET.role!='host')snap(m)}
@@ -875,15 +942,66 @@ function join(f){
  let c;c=ask(pid(f),{t:'join',f:S.name},r=>{if(r&&r.t=='go')startGuest(c,r.f);else{tt('La invitación ya no está disponible');try{c&&c.close()}catch(e){}}},1);
 }
 function spec(n){const s=FS[n];if(!s||!s.h)return;let c;c=ask(s.h,{t:'spec',f:S.name},r=>{if(r&&r.t=='sp'){bind(c);NET={role:'spec',conn:c};stopMM();G.on=1;G.ln=r.n[0];G.rn=r.n[1];show('');$('#pause').style.display='block';invUI()}else{tt('No se puede espectar esa partida');try{c&&c.close()}catch(e){}}},1)}
-function startHost(c,nm){NET={role:'host',conn:c,sp:[],h:{},pend:{},q:MM&&MM.q};stopMM(1);newGame();G.ln=S.name;G.rn=nm;invUI()}
+function startHost(c,nm,roomPeer){NET={role:'host',conn:c,sp:[],h:{},pend:{},q:roomPeer||(MM&&MM.q)};ROOM_HOST=null;stopMM(1);newGame();G.ln=S.name;G.rn=nm;invUI()}
 function startGuest(c,nm){nm=NM.test(nm||'')?nm:'rival';bind(c);NET={role:'guest',conn:c,hid:pid(nm.toLowerCase())};stopMM();G.on=1;G.st='connecting';G.srv=null;G.ps=G.cs=0;G.ln=nm;G.rn=S.name;P.x=110;C.x=790;P.y=C.y=FL;B.x=NX;B.y=200;show('');$('#pause').style.display='block';tt('Conectando con el anfitrión…');invUI()}
-function netStop(){const n=NET;NET=null;if(!n)return;[n.conn,...(n.sp||[])].forEach(c=>{try{c.close()}catch(e){}});if(n.q)try{n.q.destroy()}catch(e){}}
+function netStop(){const n=NET;NET=null;if(ROOM_JOINING){try{ROOM_JOINING.close()}catch(e){}ROOM_JOINING=null}if(!n)return;[n.conn,...(n.sp||[])].forEach(c=>{try{c.close()}catch(e){}});if(n.q)try{n.q.destroy()}catch(e){}}
 function NI(){const h=NET.h,p=NET.pend;NET.pend={};return{left:h.left,right:h.right,jump:p.jump,hit:p.hit,set:p.set,block:p.block,style:p.style,save:p.save}}
 function net1(){const n=NET;if(!n||!n.conn||!n.conn.open)return;try{if(n.role=='guest'){const p=K.p;K.p={};n.conn.send({t:'in',h:{left:K.h.left,right:K.h.right},p,s:S.sty})}
  else if(n.role=='host'&&G.f%2==0){const o=q=>({x:q.x,y:q.y,vx:q.vx,vy:q.vy,a:q.a,stun:q.stun,sty:q.sty,dv:q.dv,dg:q.dg,scd:q.scd}),r=q=>q===P?'P':q===C?'C':'',m={t:'sn',p:o(P),c:o(C),b:B,n:[G.ln,G.rn],g:{st:G.st,ps:G.ps,cs:G.cs,srv:r(G.srv),cel:r(G.cel),msg:G.msg,mt:G.mt,sk:G.sk,fl:G.fl,hs:G.hs,tm:G.tm,win:G.win,danger:G.danger,cine:G.cine?Object.assign({},G.cine,{p:r(G.cine.p)}):null,heart:G.heart?Object.assign({},G.heart):null}};n.conn.send(m);n.sp.forEach(s=>s.open&&s.send(m))}}catch(e){}}
 function snap(m){const g=m.g,Q=k=>k=='P'?P:k=='C'?C:null;Object.assign(P,m.p);Object.assign(C,m.c);Object.assign(B,m.b);Object.assign(G,g,{srv:Q(g.srv),cel:Q(g.cel),cine:g.cine?Object.assign({},g.cine,{p:Q(g.cine.p)}):null,heart:g.heart?Object.assign({},g.heart):null,ln:m.n[0],rn:m.n[1]});G.on=1;
  const e=$('#end').classList.contains('on');if(G.st=='over'&&!e)endOn();else if(G.st!='over'&&e)show('')}
 function endOn(){const r=NET.role,w=r=='guest'?G.cs>G.ps:G.ps>G.cs;$('#eT').textContent=r=='spec'?'FIN':w?'¡GANASTE!':'PERDISTE';$('#eT').style.color=r=='spec'?'#fff':w?'#4ade80':'#f87171';$('#eS').textContent=G.ps+' - '+G.cs;$('#eR').style.display=r=='host'?'':'none';show('end')}
+const ROOM_ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const roomPeerId=code=>'voleycraft-room-'+String(code).toLowerCase()+'-host';
+function makeRoomCode(){let code='';for(let i=0;i<6;i++)code+=ROOM_ALPHABET[Math.random()*ROOM_ALPHABET.length|0];return code}
+function setRoomStatus(message,code){
+ const el=$('#roomStatus');el.textContent=message||'';
+ if(code){const b=document.createElement('button');b.type='button';b.textContent='COPIAR CÓDIGO';b.onclick=()=>{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(()=>tt('Código copiado: '+code)).catch(()=>tt('Tu código es '+code));else tt('Tu código es '+code)};el.appendChild(b)}
+}
+function closeRoomLobby(){
+ ROOM_PENDING_ACTION=null;
+ if(ROOM_HOST&&ROOM_HOST.peer){try{ROOM_HOST.peer.destroy()}catch(e){}}
+ ROOM_HOST=null;
+ if(ROOM_JOINING){try{ROOM_JOINING.close()}catch(e){}ROOM_JOINING=null}
+ const b=$('#createRoom');if(b)b.textContent='🏠 CREAR SALA';
+ const status=$('#roomStatus');if(status)status.textContent='';
+}
+function createRoom(){
+ if(!S.name||!S.tutorialDone){tt('Primero completa el tutorial');return}
+ if(ROOM_HOST){closeRoomLobby();tt('Sala cancelada');return}
+ if(NET){setRoomStatus('Termina la partida actual antes de crear otra sala.');return}
+ if(!ME||!ME.open){ROOM_PENDING_ACTION='create';setRoomStatus('Conectando al servidor online…');net();return}
+ const code=makeRoomCode(),id=roomPeerId(code);let p;
+ try{p=new Peer(id,PEER_OPTIONS)}catch(e){setRoomStatus('No se pudo crear la sala. Inténtalo de nuevo.');return}
+ ROOM_HOST={peer:p,code};$('#createRoom').textContent='✖ CANCELAR SALA';setRoomStatus('Creando sala…');
+ const guard=setTimeout(()=>{if(ROOM_HOST&&ROOM_HOST.peer===p&&!p.open){closeRoomLobby();setRoomStatus('El servidor tardó demasiado. Inténtalo otra vez.')}},18000);
+ p.on('open',()=>{clearTimeout(guard);if(!ROOM_HOST||ROOM_HOST.peer!==p)return;setRoomStatus('SALA CREADA · COMPARTE ESTE CÓDIGO: '+code+(turnRelayReady?'':' · STUN activo; TURN opcional para redes restrictivas'),code)});
+ p.on('connection',bind);
+ p.on('error',e=>{clearTimeout(guard);if(!ROOM_HOST||ROOM_HOST.peer!==p)return;const message=e&&e.type==='unavailable-id'?'Ese código ya existe. Cancela y crea otra sala.':'No se pudo mantener la sala: '+peerErrorText(e&&e.type);try{p.destroy()}catch(_){}ROOM_HOST=null;$('#createRoom').textContent='🏠 CREAR SALA';setRoomStatus(message)});
+ p.on('close',()=>{if(ROOM_HOST&&ROOM_HOST.peer===p){ROOM_HOST=null;$('#createRoom').textContent='🏠 CREAR SALA';setRoomStatus('La sala se cerró.')}});
+}
+function joinRoomByCode(){
+ const code=$('#roomCodeInput').value.trim().toUpperCase();
+ if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){setRoomStatus('Escribe un código válido de 6 caracteres.');return}
+ if(!S.name||!S.tutorialDone){tt('Primero completa el tutorial');return}
+ if(NET){setRoomStatus('Termina la partida actual antes de unirte a otra sala.');return}
+ if(!ME||!ME.open){ROOM_PENDING_ACTION='join';setRoomStatus('Conectando al servidor online…');net();return}
+ if(ROOM_JOINING){tt('Ya estás intentando entrar a una sala');return}
+ let c,finished=false,timer=null;
+ const fail=message=>{if(finished)return;finished=true;if(timer)clearTimeout(timer);ROOM_JOINING=null;setRoomStatus(message);try{c&&c.close()}catch(_){}};
+ timer=setTimeout(()=>fail('No se encontró la sala. Comprueba el código y que el anfitrión siga conectado.'),20000);
+ setRoomStatus('Conectando a la sala '+code+'…');
+ try{c=ME.connect(roomPeerId(code),{reliable:true,serialization:'json'})}catch(e){fail('No se pudo conectar con esa sala.');return}
+ ROOM_JOINING=c;
+ c.on('open',()=>{if(!finished){try{c.send({t:'room_join',f:S.name})}catch(e){fail('No se pudo enviar la solicitud de entrada.')}}});
+ c.on('data',m=>{if(finished||!m)return;if(m.t==='room_go'){finished=true;if(timer)clearTimeout(timer);ROOM_JOINING=null;$('#roomCodeInput').value='';setRoomStatus('');startGuest(c,m.f||'Anfitrión')}else if(m.t==='room_no')fail('La sala está llena o ya empezó la partida.')});
+ c.on('error',()=>fail('No se pudo conectar. Revisa el código y tu conexión.'));
+ c.on('close',()=>{if(!finished)fail('El anfitrión cerró la sala.')});
+}
+$('#createRoom').onclick=createRoom;
+$('#joinRoom').onclick=joinRoomByCode;
+$('#roomCodeInput').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,'').slice(0,6)});
+$('#roomCodeInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')joinRoomByCode()});
 function mmUI(){const b=$('#bMM');if(b)b.textContent=MM?'🔎 BUSCANDO… (CANCELAR)':'🌐 BUSCAR PARTIDA'}
 function stopMM(keep){if(MM){clearTimeout(MM.t);if(MM.q&&!keep)try{MM.q.destroy()}catch(e){}}MM=null;mmUI()}
 function mm(n){
@@ -913,7 +1031,7 @@ $('#bMM').onclick=()=>{
 $('#sBtn').onclick=()=>{const f=$('#sIn').value.trim().toLowerCase(),r=$('#sRes');if(!NM.test(f)||f==S.name.toLowerCase()){r.textContent='Escribe un usuario válido';return}r.textContent='Buscando…';
 ask(pid(f),{t:'ping',f:S.name},a=>{r.textContent='';if(!a||a.t!='st'){r.textContent='No se encontró o está desconectado';return}const l=document.createElement('span');l.textContent=f.toUpperCase()+(a.s=='play'?' · JUGANDO ':' · EN LÍNEA ');r.appendChild(l);if(a.s!='play'){const b=document.createElement('button');b.className='mb sm';b.textContent='INVITAR';b.onclick=()=>sendInv(f);r.appendChild(b)}})};
 $('#fAdd').onclick=()=>{const f=$('#fIn').value.trim().toLowerCase(),e=$('#fErr');e.style.color='';e.textContent='';if(!NM.test(f))e.textContent='Usuario inválido: usa 3-12 letras, números o _';else if(f==S.name.toLowerCase())e.textContent='No puedes agregarte a ti mismo';else if(FD.fr.includes(f))e.textContent='Ese jugador ya está en tus amistades';else if(FD.ou.includes(f))e.textContent='Ya tienes una solicitud pendiente para ese jugador';else if(FD.rq.includes(f)){FD.rq=FD.rq.filter(n=>n!==f);if(!FD.fr.includes(f))FD.fr.push(f);sv();$('#fIn').value='';e.style.color='#4ade80';e.textContent='¡Solicitud aceptada! Ahora son amigos';poll();frUI()}else{FD.ou.push(f);friendPollAfter[f]=0;sv();$('#fIn').value='';e.style.color='#4ade80';e.textContent='Solicitud guardada. Se enviará cuando ese jugador esté en línea.';poll();frUI()}};
-['#sIn','#fIn'].forEach(q=>$(q).addEventListener('keydown',e=>e.stopPropagation()));
+['#sIn','#fIn','#turnUrlInput'].forEach(q=>$(q).addEventListener('keydown',e=>e.stopPropagation()));
 $('#bFr').onclick=()=>{if(!S.name){$('#nerr').textContent='';$('#nm').value='';show('name')}else if(!S.tutorialDone){tt('Completa el tutorial de 2 puntos para desbloquear amistades');startTutorial()}else{frUI();poll();show('fr');netUI();if(!ME)net()}};
 function invUI(){const w=$('#invb');w.innerHTML='';INV.forEach(n=>{const d=document.createElement('div');d.className='pn';d.style.cssText='width:auto;flex-direction:row;align-items:center;padding:1cqw 1.6cqw;font-size:1.4cqw';const s=document.createElement('span');s.textContent='🏐 '+n.toUpperCase()+' te está invitando a una partida';d.appendChild(s);[['ACEPTAR',1],['RECHAZAR',0]].forEach(([t,a])=>{const b=document.createElement('button');b.className='mb sm'+(a?' on2':'');b.textContent=t;b.onclick=()=>{INV=INV.filter(x=>x!=n);invUI();if(a)join(n)};d.appendChild(b)});w.appendChild(d)});w.style.display=INV.length&&!G.on?'flex':'none'}
 function frUI(){$('#bFr').textContent=S.tutorialDone?'👥 AMISTADES'+(FD.rq.length?' ('+FD.rq.length+')':''):'🔒 AMISTADES (TRAS TUTORIAL)';const w=$('#fl');w.innerHTML='';
@@ -927,7 +1045,8 @@ addEventListener('online',()=>{if(S.name&&!ME){netRetries=0;if(netRetryTimer){cl
 addEventListener('offline',()=>netUI(0));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!S.name)return;if(ME&&ME.disconnected&&!ME.destroyed){try{ME.reconnect()}catch(e){}}else if(!ME)net()});
 netUI(S.name?1:0);
-P.x=140;C.x=760;tch();updateKeyHelp();updateGateUI();net();requestAnimationFrame(loop);
+$('#turnStatus').textContent=gs('vc_turn_url','')?'TURN guardado; se comprobará al conectar.':'STUN activo. Configura TURN para redes que bloqueen conexiones directas.';
+P.x=140;C.x=760;tch();updateKeyHelp();updateGateUI();queueViewportSync();net();requestAnimationFrame(loop);
 {const tips=['Pulsa S justo antes de que caiga la pelota para salvarla','Coloca (Q) y remata (E): el mejor ataque','Bloquea (R) pegado a la red','Los estilos tienen enfriamiento: úsalos con cabeza','Rallys largos = pelota más rápida y más tensión'];$('#ldtip').textContent='Consejo: '+tips[Math.random()*tips.length|0];const t0=performance.now();(function ld(){const p=Math.min(100,Math.round((performance.now()-t0)/31));$('#ldp').textContent=p+'%';if(p<100)requestAnimationFrame(ld)})()}
 setTimeout(()=>{$('#load').style.opacity=0;setTimeout(()=>{$('#load').classList.remove('on');if(!S.name){$('#nm').value='';$('#nerr').textContent='';show('name')}else if(!S.tutorialDone)startTutorial();else toMenu()},500)},3100);
 </script></body></html>
